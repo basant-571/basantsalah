@@ -388,6 +388,8 @@ img,video{height:auto}
   .contact{padding:34px 20px;border-radius:28px}
   .contact-lines a{font-size:15px;overflow-wrap:anywhere}
   .socials .btn{flex:1 1 auto;justify-content:center}
+  .steps{grid-template-columns:1fr 1fr}
+  .cert-grid{grid-template-columns:1fr}
   .case .meta{padding:18px 18px 22px}
   .case .meta h3{font-size:21px}
   .cert-filters{gap:6px}
@@ -406,6 +408,7 @@ img,video{height:auto}
   .contact{padding:30px 16px}
   .contact-lines a{font-size:13.5px;gap:8px}
   .contact-lines i{width:30px;height:30px}
+  .steps{grid-template-columns:1fr}
 }
 /* short landscape phones: let the welcome screen scroll */
 @media (max-height:520px) and (orientation:landscape){
@@ -449,6 +452,9 @@ html[dir=rtl] .case:hover .arrow{transform:rotate(45deg)}
 html[dir=rtl] .frame-tag{left:auto;right:0}
 html[dir=rtl] .about-card .hand{right:auto;left:22px;transform:rotate(-6deg)}
 html[dir=rtl] .about-card .peek{left:auto;right:-34px}
+@media (max-width:900px){html[dir=rtl] .about-card .peek{left:auto;right:-10px}}
+/* never let anything push the page sideways (in RTL that overflow shows up on the left) */
+html,body{overflow-x:clip}
 html[dir=rtl] .g-bubble .x{right:auto;left:10px}
 html[dir=rtl] .g-bubble .wave-bars{margin-left:0;margin-right:8px}
 html[dir=rtl] #progress{transform-origin:100% 50%}
@@ -964,8 +970,8 @@ const SAY_AR = {
   skills: 'دي مهاراتي المميزة! من البحث لحد تصميم النماذج الأولية عالية الدقة، وكمان الأدوات اللي بستخدمها كل يوم عشان أحوّل الأفكار لحاجات حقيقية.',
   certificates: 'دي الشهادات اللي حصلت عليها! من تصميم تجربة المستخدم لتطوير الواجهات والذكاء الاصطناعي، دايمًا بحب أتعلم وأطوّر من نفسي.',
   work: 'ده الجزء المفضّل عندي — دراسات الحالة! كل مشروع فيهم بيوضّح المشكلة، وخطوات شغلي، والتصميم النهائي. دوس على أي مشروع واستكشفه بنفسك!',
-  process: 'هكذا أعمل. كل مشروع يمر بهذه الخطوات الخمس، فلا شيء يعتمد على التخمين — كل شيء مبني على المستخدمين والاختبار.',
-  contact: 'وصلنا إلى النهاية! إذا أعجبك ما رأيت، قل مرحباً — يسعدني أن أسمع عن مشروعك أو نتحدث عن التصميم 💌'
+  process: 'دي الطريقة اللي بشتغل بيها. كل مشروع بيمر بـ 5 خطوات أساسية، ومفيش حاجة بعملها بالتخمين — كل قرار مبني على فهم المستخدمين وتجربة التصميم واختباره.',
+  contact: 'وكده وصلنا لنهاية جولتنا! لو عجبك شغلي، ابعتلي وقولّي أهلاً! هكون مبسوطة أسمع عن مشروعك أو نتكلم سوا عن التصميم 💌'
 };
 // remember the English of everything we translate
 const EN_HTML = AR.map(([sel]) => [...document.querySelectorAll(sel)].map(el => el.innerHTML));
