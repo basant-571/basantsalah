@@ -544,6 +544,17 @@ html[data-theme=dark] .f-front{background:linear-gradient(165deg,#3e252d,#2c1c22
 html[data-theme=dark] .f-dots{background:var(--brand)}
 html[data-theme=dark] .f-sheet{box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
 
+/* ---------- Projects & Certificates live on their own "pages" ---------- */
+body:not(.page-view) .subpage{display:none}
+body.page-view main>section:not(.on-page):not(#contact){display:none}
+body.page-view .subpage{padding-top:48px;min-height:70vh}
+.page-back{display:none;width:max-content;margin-bottom:28px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);
+  color:var(--plum);font-weight:700;font-size:14px;transition:transform .2s,border-color .2s}
+.page-back:hover{border-color:var(--rose);transform:translateX(-3px)}
+html[dir=rtl] .page-back:hover{transform:translateX(3px)}
+body.page-view .page-back{display:block}
+body.page-view .subpage .frame-tag{display:none}
+
 /* never let anything push the page sideways (in RTL that overflow shows up on the left) */
 html,body{overflow-x:clip}
 html[dir=rtl] .g-bubble .x{right:auto;left:10px}
@@ -790,8 +801,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 </section>
 
 <!-- CERTIFICATES -->
-<section id="certificates" data-pose="study" data-say="These are my certificates! From UX design to front-end development and AI, I never stop learning.">
+<section id="certificates" class="subpage" data-pose="study" data-say="These are my certificates! From UX design to front-end development and AI, I never stop learning.">
   <div class="wrap">
+    <a class="page-back" href="#highlights">← Back to home</a>
     <div class="reveal"><span class="eyebrow">Certifications</span><h2>Always learning.</h2>
       <p class="lead">Courses and certifications that shaped how I design, build and think.</p></div>
     <div class="cert-filters reveal" id="certFilters">
@@ -831,8 +843,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 </section>
 
 <!-- WORK -->
-<section id="work" data-pose="think" data-say="My favourite part — case studies! Each one shows the problem, my process and the final design. Click any project to dive in.">
+<section id="work" class="subpage" data-pose="think" data-say="My favourite part — case studies! Each one shows the problem, my process and the final design. Click any project to dive in.">
   <div class="wrap">
+    <a class="page-back" href="#highlights">← Back to home</a>
     <div class="reveal"><span class="eyebrow">Selected work</span><h2>Projects I'm proud of.</h2>
       <p class="lead">A few case studies showing how I think, not just how things look.</p></div>
     <div class="work-grid">
@@ -1029,6 +1042,7 @@ const AR = [
   ['#about .edu-item b', ['ماجستير في علوم الحاسب', 'بكالوريوس في علوم الحاسب']],
   ['#about .edu-item > div > span', ['دراسات عليا', 'المرحلة الجامعية']],
   ['#about .edu-item .pill', ['قيد الدراسة', '2025']],
+  ['.page-back', ['→ الرجوع للرئيسية', '→ الرجوع للرئيسية']],
   // highlights
   ['#highlights .eyebrow', ['مختارات']],
   ['#highlights h2', ['مختارات من أعمالي وشهاداتي.']],
@@ -1221,6 +1235,33 @@ const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 // the hero is revealed by startSite() once the welcome screen closes, so its entrance is actually seen
 document.querySelectorAll('.reveal').forEach(el => { if (!el.closest('#home')) rio.observe(el); });
 addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 10));
+
+/* ---------- simple page switching: #work and #certificates open as their own page ---------- */
+const SUBPAGES = ['work', 'certificates'];
+let homeY = 0;
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const wasPage = document.body.classList.contains('page-view');
+  if (SUBPAGES.includes(id)) {
+    if (!wasPage) homeY = scrollY;
+    document.body.classList.add('page-view');
+    document.querySelectorAll('.subpage').forEach(s => s.classList.toggle('on-page', s.id === id));
+    document.querySelectorAll('#' + id + ' .reveal').forEach(el => el.classList.add('in'));
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (intro.classList.contains('gone')) speak(document.getElementById(id));
+  } else {
+    document.body.classList.remove('page-view');
+    document.querySelectorAll('.subpage').forEach(s => s.classList.remove('on-page'));
+    const t = id && document.getElementById(id);
+    if (t && id !== 'home') requestAnimationFrame(() => t.scrollIntoView({ behavior: wasPage ? 'instant' : 'smooth' }));
+    else if (wasPage) scrollTo({ top: id === 'home' ? 0 : homeY, behavior: 'instant' });
+  }
+  const s = document.querySelector('section.sel'); if (s) sizeBadge(s);
+}
+addEventListener('hashchange', route);
+route();
+// the browser jumps to the #anchor after load; keep a sub-page at its top
+addEventListener('load', () => { if (document.body.classList.contains('page-view')) setTimeout(() => scrollTo({ top: 0, behavior: 'instant' }), 0); });
 
 /* highlight folders: counts come from the real lists, so they stay right when items are added */
 document.querySelectorAll('[data-count]').forEach(b => { const n = document.querySelectorAll(b.dataset.count).length; if (n) b.textContent = n; });
