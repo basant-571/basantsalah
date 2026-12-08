@@ -496,6 +496,54 @@ html[data-theme=dark] .frame-tag{color:#8f7b80}
 html[data-theme=dark] .skill{background:var(--paper)}
 html[data-theme=dark] .about-card .hand{background:rgba(168,60,95,.75)}
 
+/* ---------- Highlights: peekable folders ---------- */
+#highlights{padding-top:40px}
+.folders{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:56px;margin-top:56px}
+.folder{display:block;color:inherit}
+.f-box{position:relative;height:250px}
+.f-back{position:absolute;inset:22px 0 0;background:var(--rose);border-radius:6px 24px 24px 24px}
+.f-back::before{content:"";position:absolute;left:0;top:-22px;width:44%;height:34px;background:var(--rose);border-radius:16px 16px 0 0}
+.f-papers{position:absolute;left:9%;right:9%;top:34px;height:170px}
+.f-sheet{position:absolute;inset:0;border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:0 10px 24px -14px rgba(43,29,34,.5);
+  transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
+.f-sheet img{width:100%;height:100%;object-fit:cover;object-position:top}
+.f-sheet:nth-child(1){transform:rotate(-7deg) translate(-8px,10px)}
+.f-sheet:nth-child(2){transform:rotate(5deg) translate(8px,6px)}
+.f-sheet:nth-child(3){transform:translateY(0)}
+.folder:hover .f-sheet:nth-child(1),.folder:focus-visible .f-sheet:nth-child(1){transform:rotate(-13deg) translate(-46px,-46px)}
+.folder:hover .f-sheet:nth-child(2),.folder:focus-visible .f-sheet:nth-child(2){transform:rotate(10deg) translate(44px,-52px)}
+.folder:hover .f-sheet:nth-child(3),.folder:focus-visible .f-sheet:nth-child(3){transform:translateY(-66px)}
+.f-cert{padding:18px 18px 0;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.f-cert .ico{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--rose-soft);color:var(--plum)}
+.f-cert h5{font:700 15px/1.3 "Fraunces",serif;color:var(--ink)}
+.f-cert .f-by{font-size:12px;color:var(--ink-2)}
+.f-front{position:absolute;left:0;right:0;bottom:0;height:60%;border-radius:22px;padding:18px 20px;display:flex;align-items:flex-end;justify-content:space-between;
+  background:linear-gradient(165deg,#f6dfe2,#ecc3ca);border:1px solid rgba(255,255,255,.7);box-shadow:0 -6px 20px -12px rgba(110,31,53,.35);
+  transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.folder:hover .f-front,.folder:focus-visible .f-front{transform:perspective(900px) rotateX(-16deg)}
+.f-front b{display:block;font:700 44px/1 "Fraunces",serif;color:var(--plum)}
+.f-label{font-weight:700;color:var(--ink-2);font-size:15px}
+.f-dots{font-style:normal;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--plum);color:#fff;letter-spacing:1px;font-size:13px;
+  transition:transform .3s}
+.folder:hover .f-dots{transform:scale(1.08) rotate(-6deg)}
+.f-cta{display:block;text-align:center;margin-top:18px;color:var(--plum);font-weight:700;transition:letter-spacing .3s}
+.folder:hover .f-cta{letter-spacing:.02em}
+.folder:focus-visible{outline:none}.folder:focus-visible .f-front{outline:2px solid var(--plum);outline-offset:3px}
+/* phones: no hover, so the papers sit a little raised to show what's inside */
+@media (hover:none){
+  .f-sheet:nth-child(1){transform:rotate(-10deg) translate(-26px,-22px)}
+  .f-sheet:nth-child(2){transform:rotate(8deg) translate(26px,-26px)}
+  .f-sheet:nth-child(3){transform:translateY(-34px)}
+}
+@media (max-width:760px){.folders{grid-template-columns:minmax(0,340px);gap:44px}}
+html[dir=rtl] .f-back{border-radius:24px 6px 24px 24px}
+html[dir=rtl] .f-back::before{left:auto;right:0}
+html[dir=rtl] .f-cert h5{font-family:"Fraunces",serif}
+html[data-theme=dark] .f-back,html[data-theme=dark] .f-back::before{background:#5c2b3a}
+html[data-theme=dark] .f-front{background:linear-gradient(165deg,#3e252d,#2c1c22);border-color:#4a3239;box-shadow:0 -6px 20px -12px rgba(0,0,0,.7)}
+html[data-theme=dark] .f-dots{background:var(--brand)}
+html[data-theme=dark] .f-sheet{box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
+
 /* never let anything push the page sideways (in RTL that overflow shows up on the left) */
 html,body{overflow-x:clip}
 html[dir=rtl] .g-bubble .x{right:auto;left:10px}
@@ -642,8 +690,41 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" data-pose="dream" data-say="Here's my journey so far! From internships and mentoring to designing at Uxperia and building AI apps at Alephic Labs.">
+<!-- HIGHLIGHTS: folders you can peek into -->
+<section id="highlights">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="eyebrow">Highlights</span><h2>A peek inside my work.</h2>
+      <p class="lead" style="margin:auto">Hover over a folder to peek inside, then click to open my projects or my certificates.</p></div>
+    <div class="folders">
+      <a class="folder reveal" href="#work" aria-label="Open my projects">
+        <div class="f-box">
+          <div class="f-back"></div>
+          <div class="f-papers">
+            <div class="f-sheet"><img src="dentbridge.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="nafsety.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="nasr.webp" alt="" loading="lazy"></div>
+          </div>
+          <div class="f-front"><div><b data-count="#work .case">5</b><span class="f-label">Projects</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
+        </div>
+        <span class="f-cta">Explore my projects →</span>
+      </a>
+      <a class="folder reveal" href="#certificates" aria-label="Open my certificates">
+        <div class="f-box">
+          <div class="f-back"></div>
+          <div class="f-papers">
+            <div class="f-sheet f-cert"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h5>Front End Web Development</h5><small class="f-by">ITI · 120 hrs</small></div>
+            <div class="f-sheet f-cert"><svg class="ico" aria-hidden="true"><use href="#i-nib"/></svg><h5>UX Design Fundamentals</h5><small class="f-by">ITI · Mahara-Tech</small></div>
+            <div class="f-sheet f-cert"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><h5>User Experience Design</h5><small class="f-by">Edraak · 2026</small></div>
+          </div>
+          <div class="f-front"><div><b data-count="#certificates .cert">12</b><span class="f-label">Certificates</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
+        </div>
+        <span class="f-cta">Browse my certificates →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE --><section id="experience" data-pose="dream" data-say="Here's my journey so far! From internships and mentoring to designing at Uxperia and building AI apps at Alephic Labs.">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">Experience</span><h2>My journey so far.</h2>
       <p class="lead">From learning and mentoring to designing and building real products.</p></div>
@@ -948,8 +1029,14 @@ const AR = [
   ['#about .edu-item b', ['ماجستير في علوم الحاسب', 'بكالوريوس في علوم الحاسب']],
   ['#about .edu-item > div > span', ['دراسات عليا', 'المرحلة الجامعية']],
   ['#about .edu-item .pill', ['قيد الدراسة', '2025']],
-  // experience
-  ['#experience .eyebrow', ['الخبرات']],
+  // highlights
+  ['#highlights .eyebrow', ['مختارات']],
+  ['#highlights h2', ['مختارات من أعمالي وشهاداتي.']],
+  ['#highlights .lead', ['مرّر المؤشر فوق أي مجلد لتلقي نظرة على محتواه، ثم اضغط عليه لاستكشاف مشاريعي أو شهاداتي.']],
+  ['#highlights .f-label', ['المشاريع', 'الشهادات']],
+  ['#highlights .f-cta', ['استكشف مشاريعي ←', 'تصفّح شهاداتي ←']],
+  ['#highlights .f-by', ['ITI · 120 ساعة', 'ITI · Mahara-Tech', 'إدراك · 2026']],
+  // experience  ['#experience .eyebrow', ['الخبرات']],
   ['#experience h2', ['رحلتي حتى الآن.']],
   ['#experience .lead', ['من التعلّم والإرشاد إلى تصميم وبناء منتجات حقيقية.']],
   ['#experience .job h3', ['مصممة UI/UX', 'مطوّرة تطبيقات جوال بالذكاء الاصطناعي', 'منحة UI/UX لمدة 6 شهور', 'إرشاد مهني في UI/UX', 'مرشدة UI/UX — تحدّي Nexera', 'منحة UI/UX', 'متدرّبة UI/UX']],
@@ -1134,6 +1221,9 @@ const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 // the hero is revealed by startSite() once the welcome screen closes, so its entrance is actually seen
 document.querySelectorAll('.reveal').forEach(el => { if (!el.closest('#home')) rio.observe(el); });
 addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 10));
+
+/* highlight folders: counts come from the real lists, so they stay right when items are added */
+document.querySelectorAll('[data-count]').forEach(b => { const n = document.querySelectorAll(b.dataset.count).length; if (n) b.textContent = n; });
 
 /* certificate filters */
 document.querySelectorAll('#certFilters button').forEach(b => b.onclick = () => {
