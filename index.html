@@ -572,6 +572,28 @@ html[data-theme=dark] .f-sheet{box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
 html[dir=rtl] .svc h3,html[dir=rtl] .svc-form h3{font-family:"El Messiri",serif}
 html[dir=rtl] .svc-pick{font-family:inherit}
 
+/* ---------- certificate pictures + viewer ---------- */
+.cert-img{display:block;margin:-8px -8px 4px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;aspect-ratio:4/3;position:relative;box-shadow:0 0 0 1px var(--line)}
+.cert-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
+.cert-img::after{content:"⤢";position:absolute;inset:auto 10px 10px auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:#fff;font-size:16px;opacity:0;transform:scale(.7);transition:.3s}
+.cert:hover .cert-img img{transform:scale(1.04)}
+.cert:hover .cert-img::after,.cert-img:focus-visible::after{opacity:1;transform:none}
+html[dir=rtl] .cert-img::after{inset:auto auto 10px 10px}
+.f-photo{background:#fff}
+.f-photo img{object-fit:contain!important;object-position:center!important}
+#certView{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;display:none;place-items:center;overflow:hidden}
+#certView[open]{display:grid;animation:cvIn .35s ease}
+#certView::backdrop{background:rgba(25,12,17,.78);backdrop-filter:blur(6px)}
+#certView figure{margin:0;display:grid;justify-items:center;gap:14px;max-width:min(92vw,1000px);animation:cvPop .45s cubic-bezier(.3,1.3,.5,1)}
+#certView img{max-width:100%;max-height:78vh;border-radius:14px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+#certView figcaption{color:#fff;font-weight:700;text-align:center;font-size:17px}
+#certView .cv-x{position:fixed;top:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2b1d22;font-size:18px;cursor:pointer}
+#certView .cv-nav{position:fixed;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#2b1d22;font-size:30px;line-height:1;cursor:pointer}
+#certView .cv-prev{left:18px}#certView .cv-next{right:18px}
+@media (max-width:620px){#certView .cv-nav{top:auto;bottom:18px;translate:none}}
+@keyframes cvIn{from{opacity:0}}
+@keyframes cvPop{from{opacity:0;transform:scale(.9) translateY(20px)}}
+
 /* ---------- page transition curtain ---------- */
 #pageCurtain{position:fixed;inset:0;z-index:150;visibility:hidden;pointer-events:none;display:grid;place-items:center;color:#fff;
   background:radial-gradient(circle at 30% 20%,#a8456a,var(--brand,#6e1f35) 60%);clip-path:circle(0 at var(--x,50%) var(--y,50%))}
@@ -766,9 +788,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
         <div class="f-box">
           <div class="f-back"></div>
           <div class="f-papers">
-            <div class="f-sheet f-cert"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h5>Front End Web Development</h5><small class="f-by">ITI · 120 hrs</small></div>
-            <div class="f-sheet f-cert"><svg class="ico" aria-hidden="true"><use href="#i-nib"/></svg><h5>UX Design Fundamentals</h5><small class="f-by">ITI · Mahara-Tech</small></div>
-            <div class="f-sheet f-cert"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><h5>User Experience Design</h5><small class="f-by">Edraak · 2026</small></div>
+            <div class="f-sheet f-photo"><img src="cert-css.jpg" alt="" loading="lazy"></div>
+            <div class="f-sheet f-photo"><img src="cert-ux-fundamentals.jpg" data-src-ar="cert-ux-fundamentals-ar.jpg" alt="" loading="lazy"></div>
+            <div class="f-sheet f-photo"><img src="cert-ux-edraak.jpg" data-src-ar="cert-ux-edraak-ar.jpg" alt="" loading="lazy"></div>
           </div>
           <div class="f-front"><div><b data-count="#certificates .cert">12</b><span class="f-label">Certificates</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
         </div>
@@ -857,29 +879,29 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
       <button data-f="other">Other</button>
     </div>
     <div class="cert-grid">
-      <article class="cert featured reveal" data-c="design"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></div><span class="date">Jan 2026</span></div>
+      <article class="cert featured reveal" data-c="design"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-ux-edraak.jpg" data-src-ar="cert-ux-edraak-ar.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></div><span class="date">Jan 2026</span></div>
         <h3>User Experience Design</h3><span class="by">Edraak</span><p class="note">Understanding how users think and what they want.</p></article>
-      <article class="cert featured reveal" data-c="design"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-nib"/></svg></div><span class="date">Jul 2024</span></div>
+      <article class="cert featured reveal" data-c="design"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-ux-fundamentals.jpg" data-src-ar="cert-ux-fundamentals-ar.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-nib"/></svg></div><span class="date">Jul 2024</span></div>
         <h3>UX Design Fundamentals</h3><span class="by">ITI · Mahara-Tech</span><p class="note">Core principles of user experience design.</p></article>
       <article class="cert reveal" data-c="dev"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></div><span class="date">Aug – Sep 2023</span></div>
         <h3>Front End Web Development <small>(120 hrs)</small></h3><span class="by">Information Technology Institute (ITI)</span><p class="note">HTML/CSS, Bootstrap, JavaScript, ES6, Node.js, Angular &amp; React.</p></article>
-      <article class="cert reveal" data-c="dev"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></div><span class="date">Oct 2025</span></div>
+      <article class="cert reveal" data-c="dev"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-css.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></div><span class="date">Oct 2025</span></div>
         <h3>CSS (Basic) — Certified</h3><span class="by">HackerRank</span><p class="note">Passed the HackerRank skill certification test.</p></article>
-      <article class="cert reveal" data-c="dev"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-browser"/></svg></div><span class="date">Dec 2022</span></div>
+      <article class="cert reveal" data-c="dev"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-html-css.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-browser"/></svg></div><span class="date">Dec 2022</span></div>
         <h3>Learn HTML &amp; CSS</h3><span class="by">ITI · Mahara-Tech</span><p class="note">Building and styling responsive web pages.</p></article>
-      <article class="cert reveal" data-c="dev"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg></div><span class="date">Oct 2023</span></div>
+      <article class="cert reveal" data-c="dev"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-python.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg></div><span class="date">Oct 2023</span></div>
         <h3>Python (Basic)</h3><span class="by">Al-Obour Training &amp; Education Center</span><p class="note">Programming fundamentals with Python.</p></article>
-      <article class="cert reveal" data-c="tech"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></div><span class="date">Aug 2024</span></div>
+      <article class="cert reveal" data-c="tech"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-hcia-ai.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></div><span class="date">Aug 2024</span></div>
         <h3>HCIA-AI V3.5</h3><span class="by">Huawei Talent Online</span><p class="note">AI, machine learning and deep learning foundations.</p></article>
-      <article class="cert reveal" data-c="tech"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg></div><span class="date">Aug 2024</span></div>
+      <article class="cert reveal" data-c="tech"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-hcia-datacom.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg></div><span class="date">Aug 2024</span></div>
         <h3>HCIA-Datacom V1.0</h3><span class="by">Huawei Talent Online</span><p class="note">Data communication and networking essentials.</p></article>
-      <article class="cert reveal" data-c="tech"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div><span class="date">Jul 2022</span></div>
+      <article class="cert reveal" data-c="tech"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-network-security.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div><span class="date">Jul 2022</span></div>
         <h3>Introduction to Network Security</h3><span class="by">ITI · Mahara-Tech</span><p class="note">Basics of securing computer networks.</p></article>
-      <article class="cert reveal" data-c="tech"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-network"/></svg></div><span class="date">Mahara-Tech</span></div>
+      <article class="cert reveal" data-c="tech"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-networks.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-network"/></svg></div><span class="date">Mahara-Tech</span></div>
         <h3>Computer Networks Fundamentals</h3><span class="by">ITI · Mahara-Tech</span><p class="note">How computer networks work, end to end.</p></article>
-      <article class="cert reveal" data-c="other"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg></div><span class="date">Dec 2022</span></div>
+      <article class="cert reveal" data-c="other"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-arduino.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg></div><span class="date">Dec 2022</span></div>
         <h3>Arduino &amp; Basic Electronics</h3><span class="by">Al-Obour Training &amp; Education Center</span><p class="note">Robotics scholarship — hands-on electronics.</p></article>
-      <article class="cert reveal" data-c="other"><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div><span class="date">Oct 2023</span></div>
+      <article class="cert reveal" data-c="other"><button class="cert-img" type="button" aria-label="View certificate"><img src="cert-english.jpg" alt="" loading="lazy"></button><div class="top"><div class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div><span class="date">Oct 2023</span></div>
         <h3>Pre-Intermediate English</h3><span class="by">Al-Obour Training &amp; Education Center</span><p class="note">English communication skills.</p></article>
     </div>
   </div>
@@ -1046,6 +1068,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
   <img data-p="excited" src="excited.webp" alt=""><img data-p="think" src="think.webp" alt="">
   <img data-p="study" src="study.webp" alt=""><img data-p="dream" src="dream.webp" alt="">
 </div>
+<dialog id="certView" aria-label="Certificate"><button class="cv-x" type="button" aria-label="Close">✕</button><button class="cv-nav cv-prev" type="button" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="cv-nav cv-next" type="button" aria-label="Next">›</button></dialog>
 <div id="pageCurtain" aria-hidden="true"><div><span class="pc-heart">♡</span><b></b></div></div>
 <div id="guide" aria-live="polite">
   <div class="g-bubble" id="gBubble">
@@ -1161,7 +1184,6 @@ const AR = [
   ['#highlights .lead', ['مرّر المؤشر فوق أي مجلد لتلقي نظرة على محتواه، ثم اضغط عليه لاستكشاف مشاريعي أو شهاداتي.']],
   ['#highlights .f-label', ['المشاريع', 'الشهادات']],
   ['#highlights .f-cta', ['استكشف مشاريعي ←', 'تصفّح شهاداتي ←']],
-  ['#highlights .f-by', ['ITI · 120 ساعة', 'ITI · Mahara-Tech', 'إدراك · 2026']],
   // experience  ['#experience .eyebrow', ['الخبرات']],
   ['#experience h2', ['رحلتي حتى الآن.']],
   ['#experience .lead', ['من التعلّم والإرشاد إلى تصميم وبناء منتجات حقيقية.']],
@@ -1421,6 +1443,28 @@ svcForm.onsubmit = e => {
     location.href = 'mailto:salahbasant765@gmail.com?subject=' + encodeURIComponent((ar ? 'طلب خدمة: ' : 'Service request: ') + svc) + '&body=' + encodeURIComponent(msg);
   else open('https://wa.me/201034822030?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 };
+
+/* ---------- certificate viewer ---------- */
+const certView = $('#certView');
+let cvList = [], cvAt = 0;
+function cvShow(i) {
+  cvAt = (i + cvList.length) % cvList.length; const b = cvList[cvAt];
+  certView.querySelector('img').src = b.querySelector('img').src;
+  certView.querySelector('figcaption').textContent = b.closest('.cert').querySelector('h3').textContent;
+}
+document.querySelectorAll('.cert-img').forEach(b => b.onclick = () => {
+  cvList = [...document.querySelectorAll('.cert:not(.hide) .cert-img')];
+  cvShow(cvList.indexOf(b)); certView.showModal();
+});
+certView.querySelector('.cv-x').onclick = () => certView.close();
+certView.querySelector('.cv-prev').onclick = () => cvShow(cvAt - 1);
+certView.querySelector('.cv-next').onclick = () => cvShow(cvAt + 1);
+certView.addEventListener('click', e => { if (e.target === certView || e.target.tagName === 'FIGURE') certView.close(); });
+certView.addEventListener('keydown', e => { if (e.key === 'ArrowRight') certView.querySelector('.cv-next').click(); if (e.key === 'ArrowLeft') certView.querySelector('.cv-prev').click(); });
+// Arabic versions of a certificate, where there is one
+function certLang() { document.querySelectorAll('img[data-src-ar]').forEach(im => { im.dataset.srcEn = im.dataset.srcEn || im.getAttribute('src'); im.src = lang === 'ar' ? im.dataset.srcAr : im.dataset.srcEn; }); }
+certLang();
+document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setTimeout(certLang, 0)));
 
 /* highlight folders: counts come from the real lists, so they stay right when items are added */
 document.querySelectorAll('[data-count]').forEach(b => { const n = document.querySelectorAll(b.dataset.count).length; if (n) b.textContent = n; });
