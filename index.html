@@ -572,6 +572,20 @@ html[data-theme=dark] .f-sheet{box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
 html[dir=rtl] .svc h3,html[dir=rtl] .svc-form h3{font-family:"El Messiri",serif}
 html[dir=rtl] .svc-pick{font-family:inherit}
 
+/* ---------- page transition curtain ---------- */
+#pageCurtain{position:fixed;inset:0;z-index:150;visibility:hidden;pointer-events:none;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 30% 20%,#a8456a,var(--brand,#6e1f35) 60%);clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+#pageCurtain>div{display:grid;justify-items:center;gap:6px;opacity:0;transform:translateY(14px) scale(.96)}
+#pageCurtain .pc-heart{font-size:34px;line-height:1;animation:pcBeat .8s ease-in-out infinite}
+#pageCurtain b{font:700 clamp(38px,7vw,64px)/1.1 "Caveat",cursive;text-align:center;padding:0 20px}
+html[dir=rtl] #pageCurtain b{font-family:"Aref Ruqaa","El Messiri",serif;font-size:clamp(34px,6vw,56px)}
+#pageCurtain.in{visibility:visible;pointer-events:auto;clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.7,0,.25,1)}
+#pageCurtain.in>div{opacity:1;transform:none;transition:opacity .35s .25s,transform .45s .25s cubic-bezier(.3,1.4,.5,1)}
+#pageCurtain.in.out{transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.25,1)}
+#pageCurtain.in.out>div{opacity:0;transform:translateY(-20px);transition:opacity .25s,transform .3s}
+@keyframes pcBeat{50%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#pageCurtain{display:none}}
+
 /* ---------- Projects & Certificates live on their own "pages" ---------- */
 body:not(.page-view) .subpage{display:none}
 body.page-view main>section:not(.on-page):not(#contact){display:none}
@@ -581,6 +595,10 @@ body.page-view .subpage{padding-top:48px;min-height:70vh}
 .page-back:hover{border-color:var(--rose);transform:translateX(-3px)}
 html[dir=rtl] .page-back:hover{transform:translateX(3px)}
 body.page-view .page-back{display:block}
+.subpage .page-back{opacity:0;transform:translateY(-10px);transition:opacity .5s,transform .5s,border-color .2s}
+.subpage .page-back.in{opacity:1;transform:none}
+.subpage .page-back.in:hover{transform:translateX(-3px)}
+html[dir=rtl] .subpage .page-back.in:hover{transform:translateX(3px)}
 body.page-view .subpage .frame-tag{display:none}
 
 /* never let anything push the page sideways (in RTL that overflow shows up on the left) */
@@ -727,7 +745,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 </section>
 
 <!-- HIGHLIGHTS: folders you can peek into -->
-<section id="highlights">
+<section id="highlights" data-pose="think" data-say="These folders hold my favourite things! One has my projects and the other has my certificates. Hover to peek inside, and click to open the whole page.">
   <div class="wrap">
     <div class="reveal" style="text-align:center"><span class="eyebrow">Highlights</span><h2>A peek inside my work.</h2>
       <p class="lead" style="margin:auto">Hover over a folder to peek inside, then click to open my projects or my certificates.</p></div>
@@ -917,8 +935,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 </section>
 
 <!-- SERVICES: what I offer + request form -->
-<section id="services">
+<section id="services" class="subpage" data-pose="excited" data-say="Let's work together! Choose the service you need, tell me a little about your idea, and send it to me on WhatsApp or by email. I'll get back to you as soon as I can ✨">
   <div class="wrap">
+    <a class="page-back" href="#highlights">← Back to home</a>
     <div class="reveal" style="text-align:center"><span class="eyebrow">Services</span><h2>Let's design your next product.</h2>
       <p class="lead" style="margin:auto">Pick what you need, tell me a little about your idea, and I'll get back to you as soon as I can.</p></div>
     <div class="svc-grid">
@@ -1006,6 +1025,8 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
   <audio data-v="work" src="work.mp3" preload="auto"></audio>
   <audio data-v="process" src="process.mp3" preload="auto"></audio>
   <audio data-v="contact" src="contact.mp3" preload="auto"></audio>
+  <audio data-v="highlights" src="highlights.mp3" preload="none"></audio>
+  <audio data-v="services" src="services.mp3" preload="none"></audio>
   <!-- Arabic clips (used when the site is in Arabic) -->
   <audio data-v="ar-welcome" src="ar-welcome.mp3" preload="none"></audio>
   <audio data-v="ar-letsgo" src="ar-letsgo.mp3" preload="none"></audio>
@@ -1017,12 +1038,15 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
   <audio data-v="ar-work" src="ar-work.mp3" preload="none"></audio>
   <audio data-v="ar-process" src="ar-process.mp3" preload="none"></audio>
   <audio data-v="ar-contact" src="ar-contact.mp3" preload="none"></audio>
+  <audio data-v="ar-highlights" src="ar-highlights.mp3" preload="none"></audio>
+  <audio data-v="ar-services" src="ar-services.mp3" preload="none"></audio>
 </div>
 <div hidden id="poseBank">
   <img data-p="wink" src="wink.webp" alt=""><img data-p="smile" src="smile.webp" alt="">
   <img data-p="excited" src="excited.webp" alt=""><img data-p="think" src="think.webp" alt="">
   <img data-p="study" src="study.webp" alt=""><img data-p="dream" src="dream.webp" alt="">
 </div>
+<div id="pageCurtain" aria-hidden="true"><div><span class="pc-heart">♡</span><b></b></div></div>
 <div id="guide" aria-live="polite">
   <div class="g-bubble" id="gBubble">
     <button class="x" id="gClose" aria-label="Hide message">✕</button>
@@ -1117,7 +1141,7 @@ const AR = [
   ['#about .edu-item b', ['ماجستير في علوم الحاسب', 'بكالوريوس في علوم الحاسب']],
   ['#about .edu-item > div > span', ['دراسات عليا', 'المرحلة الجامعية']],
   ['#about .edu-item .pill', ['قيد الدراسة', '2025']],
-  ['.page-back', ['→ الرجوع للرئيسية', '→ الرجوع للرئيسية']],
+  ['.page-back', ['→ الرجوع للرئيسية', '→ الرجوع للرئيسية', '→ الرجوع للرئيسية']],
   // services
   ['#services .eyebrow', ['خدماتي']],
   ['#services h2', ['خلّينا نصمّم منتجك الجاي.']],
@@ -1209,6 +1233,8 @@ const SAY_AR = {
   certificates: 'دي الشهادات اللي حصلت عليها! من تصميم تجربة المستخدم لتطوير الواجهات والذكاء الاصطناعي، دايمًا بحب أتعلم وأطوّر من نفسي.',
   work: 'ده الجزء المفضّل عندي — دراسات الحالة! كل مشروع فيهم بيوضّح المشكلة، وخطوات شغلي، والتصميم النهائي. دوس على أي مشروع واستكشفه بنفسك!',
   process: 'دي الطريقة اللي بشتغل بيها. كل مشروع بيمر بـ 5 خطوات أساسية، ومفيش حاجة بعملها بالتخمين — كل قرار مبني على فهم المستخدمين وتجربة التصميم واختباره.',
+  highlights: 'الفولدرات دي فيها أحلى حاجاتي! واحد فيه مشاريعي، والتاني فيه شهاداتي. قرّب الماوس عشان تشوف اللي جواه، ودوس عشان تفتح الصفحة كلها.',
+  services: 'يلا نشتغل سوا! اختار الخدمة اللي محتاجها، واحكيلي شوية عن فكرتك، وابعتهالي على واتساب أو الإيميل، وهرد عليك في أقرب وقت ✨',
   contact: 'وكده وصلنا لنهاية جولتنا! لو عجبك شغلي، ابعتلي وقولّي أهلاً! هكون مبسوطة أسمع عن مشروعك أو نتكلم سوا عن التصميم 💌'
 };
 // remember the English of everything we translate
@@ -1325,23 +1351,48 @@ document.querySelectorAll('.reveal').forEach(el => { if (!el.closest('#home')) r
 addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 10));
 
 /* ---------- simple page switching: #work and #certificates open as their own page ---------- */
-const SUBPAGES = ['work', 'certificates'];
-let homeY = 0;
+const SUBPAGES = ['work', 'certificates', 'services'];
+let homeY = 0, pageNow = null, firstRoute = true, tapX = innerWidth / 2, tapY = innerHeight / 2;
+addEventListener('pointerdown', e => { tapX = e.clientX; tapY = e.clientY; }, true);
+const curtain = $('#pageCurtain');
+function playCurtain(label, swap) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  curtain.style.setProperty('--x', tapX + 'px'); curtain.style.setProperty('--y', tapY + 'px');
+  curtain.querySelector('b').textContent = label;
+  curtain.className = ''; void curtain.offsetWidth; curtain.className = 'in';
+  setTimeout(() => {
+    swap();
+    setTimeout(() => { curtain.classList.add('out'); setTimeout(() => { curtain.className = ''; }, 650); }, 380);
+  }, 620);
+}
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
+  const target = SUBPAGES.includes(id) ? id : null;
+  const animate = !firstRoute && target !== pageNow;
+  firstRoute = false;
+  if (!animate) return showRoute(id);
+  const label = target ? (document.querySelector('#' + target + ' .eyebrow') || {}).textContent : $('.logo').textContent.replace('♡', '').trim();
+  playCurtain(label || '', () => showRoute(id, true));
+}
+function showRoute(id, animated) {
   const wasPage = document.body.classList.contains('page-view');
-  if (SUBPAGES.includes(id)) {
+  pageNow = SUBPAGES.includes(id) ? id : null;
+  if (pageNow) {
     if (!wasPage) homeY = scrollY;
     document.body.classList.add('page-view');
     document.querySelectorAll('.subpage').forEach(s => s.classList.toggle('on-page', s.id === id));
-    document.querySelectorAll('#' + id + ' .reveal').forEach(el => el.classList.add('in'));
+    // the new page's pieces float in one after another
+    const els = [...document.querySelectorAll('#' + id + ' .reveal, #' + id + ' .page-back')];
+    els.forEach((el, i) => { el.classList.remove('in'); el.style.transitionDelay = animated ? Math.min(i, 9) * 70 + 300 + 'ms' : '0ms'; });
+    void document.body.offsetWidth; setTimeout(() => els.forEach(el => el.classList.add('in')), 20);
+    setTimeout(() => els.forEach(el => el.style.transitionDelay = ''), 1800);
     scrollTo({ top: 0, behavior: 'instant' });
     if (intro.classList.contains('gone')) speak(document.getElementById(id));
   } else {
     document.body.classList.remove('page-view');
     document.querySelectorAll('.subpage').forEach(s => s.classList.remove('on-page'));
     const t = id && document.getElementById(id);
-    if (t && id !== 'home') requestAnimationFrame(() => t.scrollIntoView({ behavior: wasPage ? 'instant' : 'smooth' }));
+    if (t && id !== 'home') setTimeout(() => t.scrollIntoView({ behavior: wasPage ? 'instant' : 'smooth' }), 0);
     else if (wasPage) scrollTo({ top: id === 'home' ? 0 : homeY, behavior: 'instant' });
   }
   const s = document.querySelector('section.sel'); if (s) sizeBadge(s);
