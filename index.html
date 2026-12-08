@@ -544,6 +544,34 @@ html[data-theme=dark] .f-front{background:linear-gradient(165deg,#3e252d,#2c1c22
 html[data-theme=dark] .f-dots{background:var(--brand)}
 html[data-theme=dark] .f-sheet{box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
 
+/* ---------- Services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.svc:hover{transform:translateY(-5px);border-color:var(--rose)}
+.svc i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--rose-soft);color:var(--plum)}
+.svc i .ico{width:24px;height:24px}
+.svc h3{font:700 21px/1.25 "Fraunces",serif}
+.svc p{color:var(--ink-2)}
+.svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.svc li{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--rose-soft);color:var(--plum);font-weight:600}
+.svc-pick{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--plum);font:700 15px "DM Sans",sans-serif;cursor:pointer;padding:6px 0}
+.svc-pick:hover{text-decoration:underline}
+.svc-form{margin:34px auto 0;max-width:820px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;gap:16px;box-shadow:var(--shadow)}
+.svc-form h3{font:700 24px "Fraunces",serif}
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.svc-form label{display:grid;gap:7px;font-weight:600;font-size:14px;color:var(--ink-2)}
+.svc-form input,.svc-form select,.svc-form textarea{font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;resize:vertical}
+.svc-form input:focus,.svc-form select:focus,.svc-form textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px var(--rose-soft)}
+.svc-form.flash{animation:svcFlash 1s}
+@keyframes svcFlash{40%{box-shadow:0 0 0 6px var(--rose-soft)}}
+.svc-send{display:flex;flex-wrap:wrap;gap:12px}
+.svc-mail{color:var(--plum);border-color:var(--line)}
+.svc-note{color:var(--mauve);font-size:13px}
+@media (max-width:900px){.svc-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+@media (max-width:620px){.svc-row{grid-template-columns:1fr}.svc-form{padding:22px}.svc-send .btn{flex:1;justify-content:center}}
+html[dir=rtl] .svc h3,html[dir=rtl] .svc-form h3{font-family:"El Messiri",serif}
+html[dir=rtl] .svc-pick{font-family:inherit}
+
 /* ---------- Projects & Certificates live on their own "pages" ---------- */
 body:not(.page-view) .subpage{display:none}
 body.page-view main>section:not(.on-page):not(#contact){display:none}
@@ -632,11 +660,8 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <ul id="navList">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
+      <li><a href="#highlights">Work</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     </div>
@@ -891,6 +916,56 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
   </div>
 </section>
 
+<!-- SERVICES: what I offer + request form -->
+<section id="services">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="eyebrow">Services</span><h2>Let's design your next product.</h2>
+      <p class="lead" style="margin:auto">Pick what you need, tell me a little about your idea, and I'll get back to you as soon as I can.</p></div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <i><svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg></i>
+        <h3>Mobile App Design</h3>
+        <p>iOS and Android screens that are clear, friendly and easy to build.</p>
+        <ul><li>User flows</li><li>Wireframes</li><li>High-fidelity UI</li><li>Interactive prototype</li></ul>
+        <button class="svc-pick" type="button" data-svc="0">Request this →</button>
+      </article>
+      <article class="svc reveal">
+        <i><svg class="ico" aria-hidden="true"><use href="#i-browser"/></svg></i>
+        <h3>Website &amp; Landing Page</h3>
+        <p>Responsive pages that explain your idea and turn visitors into customers.</p>
+        <ul><li>Page structure</li><li>Desktop + mobile UI</li><li>Arabic &amp; RTL</li><li>Developer handoff</li></ul>
+        <button class="svc-pick" type="button" data-svc="1">Request this →</button>
+      </article>
+      <article class="svc reveal">
+        <i><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></i>
+        <h3>UX Review &amp; Redesign</h3>
+        <p>I find what confuses your users and redesign it so it just works.</p>
+        <ul><li>UX audit</li><li>Usability issues report</li><li>Redesigned screens</li><li>Design system basics</li></ul>
+        <button class="svc-pick" type="button" data-svc="2">Request this →</button>
+      </article>
+    </div>
+    <form class="svc-form reveal" id="svcForm">
+      <h3>Request a service</h3>
+      <div class="svc-row">
+        <label><span>Your name</span><input name="name" required autocomplete="name"></label>
+        <label><span>Service</span><select name="service" required>
+          <option value="" disabled selected>Choose a service</option>
+          <option>Mobile App Design</option>
+          <option>Website &amp; Landing Page</option>
+          <option>UX Review &amp; Redesign</option>
+          <option>Something else</option>
+        </select></label>
+      </div>
+      <label><span>Tell me about your project</span><textarea name="details" rows="4" required data-ph-en="What are you building, who is it for, and when do you need it?" placeholder="What are you building, who is it for, and when do you need it?"></textarea></label>
+      <div class="svc-send">
+        <button class="btn btn-primary" type="submit" data-via="wa">Send on WhatsApp</button>
+        <button class="btn btn-ghost svc-mail" type="submit" data-via="mail">Send by email ✉</button>
+      </div>
+      <small class="svc-note">Your message opens in WhatsApp or your email app, ready to send.</small>
+    </form>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" data-pose="wink" data-say="We made it to the end! If you liked what you saw, say hi — I'd love to hear about your project or just chat about design 💌">
   <div class="wrap">
@@ -1021,7 +1096,7 @@ const AR = [
   ['#enterBtn', ['خذني في جولة ✨']],
   ['#skipBtn', ['تخطَّ الجولة']],
   ['.logo', ['بسنت صلاح <span>♡</span>']],
-  ['#navList a', ['الرئيسية', 'نبذة عني', 'الخبرات', 'المهارات', 'الشهادات', 'أعمالي', 'منهجيتي', 'تواصل']],
+  ['#navList a', ['الرئيسية', 'نبذة عني', 'أعمالي', 'خدماتي', 'تواصل']],
   // hero
   ['#home .tag', ['مصممة UI/UX ♡ حالمة ♡ أتعلّم دائماً']],
   ['#home h1', ['أصمّم تجارب <em>إنسانية</em>، بكسل تلو الآخر.']],
@@ -1043,6 +1118,19 @@ const AR = [
   ['#about .edu-item > div > span', ['دراسات عليا', 'المرحلة الجامعية']],
   ['#about .edu-item .pill', ['قيد الدراسة', '2025']],
   ['.page-back', ['→ الرجوع للرئيسية', '→ الرجوع للرئيسية']],
+  // services
+  ['#services .eyebrow', ['خدماتي']],
+  ['#services h2', ['خلّينا نصمّم منتجك الجاي.']],
+  ['#services .lead', ['اختار الخدمة اللي محتاجها، واحكيلي شوية عن فكرتك، وهرد عليك في أقرب وقت.']],
+  ['.svc h3', ['تصميم تطبيقات الموبايل', 'تصميم المواقع وصفحات الهبوط', 'مراجعة وتحسين تجربة المستخدم']],
+  ['.svc p', ['شاشات iOS وAndroid واضحة وسهلة، وجاهزة للتنفيذ.', 'صفحات متجاوبة بتشرح فكرتك وبتحوّل الزوار لعملاء.', 'بلاقي الحاجات اللي بتلخبط المستخدمين وبعيد تصميمها عشان تبقى سهلة.']],
+  ['.svc li', ['رحلة المستخدم', 'Wireframes', 'تصميم UI كامل', 'بروتوتايب تفاعلي', 'هيكلة الصفحات', 'تصميم للكمبيوتر والموبايل', 'دعم العربي RTL', 'تسليم للمطورين', 'مراجعة UX', 'تقرير بالمشاكل', 'إعادة تصميم الشاشات', 'أساسيات Design System']],
+  ['.svc-pick', ['اطلب الخدمة دي ←', 'اطلب الخدمة دي ←', 'اطلب الخدمة دي ←']],
+  ['.svc-form h3', ['اطلب خدمة']],
+  ['.svc-form label > span', ['اسمك', 'الخدمة', 'احكيلي عن مشروعك']],
+  ['#svcForm option', ['اختار الخدمة', 'تصميم تطبيقات الموبايل', 'تصميم المواقع وصفحات الهبوط', 'مراجعة وتحسين تجربة المستخدم', 'حاجة تانية']],
+  ['.svc-send .btn', ['ابعت على واتساب', 'ابعت على الإيميل ✉']],
+  ['.svc-note', ['رسالتك هتتفتح في واتساب أو الإيميل، جاهزة تبعتها.']],
   // highlights
   ['#highlights .eyebrow', ['مختارات']],
   ['#highlights h2', ['مختارات من أعمالي وشهاداتي.']],
@@ -1146,7 +1234,7 @@ function applyLang(next, user) {
   // the "hear me" button only makes sense if a welcome clip exists for this language
   $('#listenBtn').style.display = document.querySelector(`#voiceBank [data-v="${ar ? 'ar-welcome' : 'welcome'}"]`) ? '' : 'none';
   try { localStorage.setItem('basant-lang', lang); } catch (e) {}
-  setVoice(voiceOn); themeLabels();
+  setVoice(voiceOn); themeLabels(); { const ta = document.querySelector('#svcForm textarea'); if (ta) ta.placeholder = next === 'ar' ? 'بتعمل إيه، ومين هيستخدمه، ومحتاجه إمتى؟' : (ta.dataset.phEn || ta.placeholder); }
   if (!user) return;
   // live switch: refresh the pieces that were built from the text
   if (typeof splitHero === 'function') splitHero();
@@ -1262,6 +1350,26 @@ addEventListener('hashchange', route);
 route();
 // the browser jumps to the #anchor after load; keep a sub-page at its top
 addEventListener('load', () => { if (document.body.classList.contains('page-view')) setTimeout(() => scrollTo({ top: 0, behavior: 'instant' }), 0); });
+
+/* ---------- service request: opens WhatsApp or email with the message ready ---------- */
+const svcForm = $('#svcForm');
+document.querySelectorAll('.svc-pick').forEach(b => b.onclick = () => {
+  svcForm.service.selectedIndex = +b.dataset.svc + 1;
+  svcForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  svcForm.classList.remove('flash'); void svcForm.offsetWidth; svcForm.classList.add('flash');
+  setTimeout(() => svcForm.name.focus({ preventScroll: true }), 600);
+});
+svcForm.onsubmit = e => {
+  e.preventDefault();
+  const ar = document.documentElement.lang === 'ar';
+  const f = svcForm, svc = f.service.options[f.service.selectedIndex].text;
+  const msg = ar
+    ? `أهلاً بسنت! أنا ${f.name.value.trim()}.\nالخدمة: ${svc}\n\n${f.details.value.trim()}`
+    : `Hi Basant! I'm ${f.name.value.trim()}.\nService: ${svc}\n\n${f.details.value.trim()}`;
+  if (e.submitter && e.submitter.dataset.via === 'mail')
+    location.href = 'mailto:salahbasant765@gmail.com?subject=' + encodeURIComponent((ar ? 'طلب خدمة: ' : 'Service request: ') + svc) + '&body=' + encodeURIComponent(msg);
+  else open('https://wa.me/201034822030?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+};
 
 /* highlight folders: counts come from the real lists, so they stay right when items are added */
 document.querySelectorAll('[data-count]').forEach(b => { const n = document.querySelectorAll(b.dataset.count).length; if (n) b.textContent = n; });
