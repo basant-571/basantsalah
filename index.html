@@ -194,6 +194,9 @@ h2{font-family:"Fraunces",serif;font-size:clamp(32px,4.6vw,52px);line-height:1.1
 .case .meta small{color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .case .meta h3{font-family:"Fraunces";font-size:24px;margin:6px 0}
 .case .meta p{color:var(--ink-2);font-size:15px}
+.case .client{display:inline-block;margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--plum);background:var(--rose-soft);border-radius:999px;padding:4px 11px}
+/* freelance covers are 16:9 with the title near the top, so show them whole */
+#freelance .case .thumb,#freelance .case.featured .thumb{aspect-ratio:16/9}
 .case .arrow{float:right;width:40px;height:40px;border-radius:50%;background:var(--rose-soft);display:grid;place-items:center;color:var(--plum);transition:.3s}
 .case:hover .arrow{background:var(--plum);color:#fff;transform:rotate(-45deg)}
 
@@ -706,7 +709,6 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <ul id="navList">
       <li><a href="#home">Home</a></li>
       <li><a href="#highlights">Work</a></li>
-      <li><a href="#freelance">Freelance</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -748,18 +750,18 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 </section>
 
 <!-- HIGHLIGHTS: folders you can peek into -->
-<section id="highlights" data-pose="think" data-say="These folders hold my favourite things! One has my projects and the other has my certificates. Hover to peek inside, and click to open the whole page.">
+<section id="highlights" data-pose="think" data-say="These folders hold my favourite things! One has my projects, one has my freelance work for clients, and the last one has my certificates. Hover to peek inside, and click to open the whole page.">
   <div class="wrap">
     <div class="reveal" style="text-align:center"><span class="eyebrow">Highlights</span><h2>A peek inside my work.</h2>
-      <p class="lead" style="margin:auto">Hover over a folder to peek inside, then click to open my projects or my certificates.</p></div>
+      <p class="lead" style="margin:auto">Hover over a folder to peek inside, then click to open my projects, my freelance work or my certificates.</p></div>
     <div class="folders">
       <a class="folder reveal" href="#work" aria-label="Open my projects">
         <div class="f-box">
           <div class="f-back"></div>
           <div class="f-papers">
             <div class="f-sheet"><img src="dentbridge.webp" alt="" loading="lazy"></div>
-            <div class="f-sheet"><img src="nafsety.webp" alt="" loading="lazy"></div>
             <div class="f-sheet"><img src="nasr.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="byan.webp" alt="" loading="lazy"></div>
           </div>
           <div class="f-front"><div><b data-count="#work .case">5</b><span class="f-label">Projects</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
         </div>
@@ -768,7 +770,11 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
       <a class="folder reveal" href="#freelance" aria-label="Open my freelance projects">
         <div class="f-box">
           <div class="f-back"></div>
-          <div class="f-papers"><!-- covers of the freelance projects go here --></div>
+          <div class="f-papers">
+            <div class="f-sheet"><img src="cipher.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="agency-dashboard.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="rashahli.webp" alt="" loading="lazy"></div>
+          </div>
           <div class="f-front"><div><b data-count="#freelance .case">0</b><span class="f-label">Freelance</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
         </div>
         <span class="f-cta">See my client work →</span>
@@ -930,9 +936,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <div class="reveal"><span class="eyebrow">Selected work</span><h2>Projects I'm proud of.</h2>
       <p class="lead">A few case studies showing how I think, not just how things look.</p></div>
     <div class="work-grid">
-      <a class="case featured reveal" href="https://www.behance.net/gallery/257059533/NASR-Flight-Booking-Mobile-App-UIUX-Case-Study" target="_blank" rel="noopener">
-        <div class="thumb"><img src="nasr.webp" alt="NASR flight booking app cover" loading="lazy"></div>
-        <div class="meta"><span class="arrow">→</span><small>iOS App Design · UI/UX Case Study</small><h3>NASR — Flight Booking App</h3><p>Making air travel booking clear, fast and trustworthy — an iOS experience for Arabic-speaking users that removes hidden costs and booking friction.</p></div>
+      <a class="case featured reveal" href="https://www.behance.net/gallery/259721761/Byan-" target="_blank" rel="noopener">
+        <div class="thumb"><img src="byan.webp" alt="Bayan unified health record app cover" loading="lazy"></div>
+        <div class="meta"><span class="arrow">→</span><small>Android App · UX Research · Design System</small><h3>Bayan — بيان</h3><p>A unified health record app — all your medical information in one place, always up to date and connected between you and your doctor.</p></div>
       </a>
       <a class="case reveal" href="https://www.behance.net/gallery/255926277/Nafsety" target="_blank" rel="noopener">
         <div class="thumb"><img src="nafsety.webp" alt="Nafsety mental wellness app cover" loading="lazy"></div>
@@ -941,6 +947,10 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
       <a class="case reveal" href="https://www.behance.net/gallery/248243857/Dent-Bridge" target="_blank" rel="noopener">
         <div class="thumb"><img src="dentbridge.webp" alt="DentBridge platform cover" loading="lazy"></div>
         <div class="meta"><span class="arrow">→</span><small>Web Platform · RTL · Dashboards</small><h3>DentBridge</h3><p>One platform connecting dental clinics, labs and delivery reps — three role-based dashboards plus a landing page.</p></div>
+      </a>
+      <a class="case featured reveal" href="https://www.behance.net/gallery/257059533/NASR-Flight-Booking-Mobile-App-UIUX-Case-Study" target="_blank" rel="noopener">
+        <div class="thumb"><img src="nasr.webp" alt="NASR flight booking app cover" loading="lazy"></div>
+        <div class="meta"><span class="arrow">→</span><small>iOS App Design · UI/UX Case Study</small><h3>NASR — Flight Booking App</h3><p>Making air travel booking clear, fast and trustworthy — an iOS experience for Arabic-speaking users that removes hidden costs and booking friction.</p></div>
       </a>
       <a class="case reveal" href="https://www.behance.net/gallery/244607165/Stock-Lite" target="_blank" rel="noopener">
         <div class="thumb"><img src="stocklite.webp" alt="StockLite dashboard cover" loading="lazy"></div>
@@ -964,7 +974,19 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <div class="reveal"><span class="eyebrow">Freelance</span><h2>Designed for real clients.</h2>
       <p class="lead">Projects I designed for clients as a freelancer — real briefs, real deadlines, real users.</p></div>
     <div class="work-grid">
-      <!-- freelance projects go here, same markup as the cards in #work -->
+      <!-- links go to the Behance service each client ordered -->
+      <a class="case featured reveal" href="https://www.behance.net/basantsalah148/services/923695/3-UI-UX-Figma" target="_blank" rel="noopener">
+        <div class="thumb"><img src="rashahli.webp" alt="Rashahli stock recommendations app cover" loading="lazy"></div>
+        <div class="meta"><span class="arrow">→</span><small>Mobile App · Redesign · Arabic RTL</small><h3>Rashahli — رشحلي</h3><span class="client">Client · Ibrahim Elgohry</span><p>AI-powered recommendations and analysis for Egyptian stock market shares — with clear entry, exit and stop-loss points.</p></div>
+      </a>
+      <a class="case reveal" href="https://www.behance.net/basantsalah148/services/923135/Dashboard" target="_blank" rel="noopener">
+        <div class="thumb"><img src="agency-dashboard.webp" alt="Alephic Labs agency dashboard cover" loading="lazy"></div>
+        <div class="meta"><span class="arrow">→</span><small>Web Dashboard · UI/UX Design</small><h3>Agency Dashboard</h3><span class="client">Client · Alephic Labs</span><p>Every project, one clear view — a desktop dashboard to track projects, milestones and growth across every vertical.</p></div>
+      </a>
+      <a class="case reveal" href="https://www.behance.net/basantsalah148/services/923695/3-UI-UX-Figma" target="_blank" rel="noopener">
+        <div class="thumb"><img src="cipher.webp" alt="Cipher cheat codes app cover" loading="lazy"></div>
+        <div class="meta"><span class="arrow">→</span><small>Mobile App · iOS &amp; Android · Dark Mode</small><h3>Cipher — GTA VI Cheats App</h3><span class="client">Client · Alephic Labs</span><p>Every code, one tap away — searchable cheat codes for PS5, Xbox and PC, organized, verified and always at hand.</p></div>
+      </a>
     </div>
   </div>
 </section>
@@ -1170,7 +1192,7 @@ const AR = [
   ['#enterBtn', ['خذني في جولة ✨']],
   ['#skipBtn', ['تخطَّ الجولة']],
   ['.logo', ['بسنت صلاح <span>♡</span>']],
-  ['#navList a', ['الرئيسية', 'أعمالي', 'فري لانس', 'نبذة عني', 'خبراتي', 'تواصل', 'خدماتي']],
+  ['#navList a', ['الرئيسية', 'أعمالي', 'نبذة عني', 'خبراتي', 'تواصل', 'خدماتي']],
   // hero
   ['#home .tag', ['مصممة UI/UX ♡ حالمة ♡ أتعلّم دائماً']],
   ['#home h1', ['أصمّم تجارب <em>إنسانية</em>، بكسل تلو الآخر.']],
@@ -1208,13 +1230,20 @@ const AR = [
   // highlights
   ['#highlights .eyebrow', ['مختارات']],
   ['#highlights h2', ['مختارات من أعمالي وشهاداتي.']],
-  ['#highlights .lead', ['مرّر المؤشر فوق أي مجلد لتلقي نظرة على محتواه، ثم اضغط عليه لاستكشاف مشاريعي أو شهاداتي.']],
+  ['#highlights .lead', ['مرّر المؤشر فوق أي مجلد لتلقي نظرة على محتواه، ثم اضغط عليه لاستكشاف مشاريعي أو أعمالي الحرة أو شهاداتي.']],
   ['#highlights .f-label', ['المشاريع', 'فري لانس', 'الشهادات']],
   ['#highlights .f-cta', ['استكشف مشاريعي ←', 'شوف شغلي مع العملاء ←', 'تصفّح شهاداتي ←']],
   // freelance
   ['#freelance .eyebrow', ['فري لانس']],
   ['#freelance h2', ['مصمَّمة لعملاء حقيقيين.']],
   ['#freelance .lead', ['مشاريع صمّمتها لعملاء كمصممة مستقلة — متطلبات حقيقية، ومواعيد تسليم حقيقية، ومستخدمون حقيقيون.']],
+  ['#freelance .case .arrow', ['←', '←', '←']],
+  ['#freelance .case small', ['تطبيق جوال · إعادة تصميم · عربي RTL', 'لوحة تحكم ويب · تصميم UI/UX', 'تطبيق جوال · iOS وAndroid · الوضع الداكن']],
+  ['#freelance .case h3', ['رشحلي — Rashahli', null, null]],
+  ['#freelance .case .client', ['العميل · Ibrahim Elgohry', 'العميل · Alephic Labs', 'العميل · Alephic Labs']],
+  ['#freelance .case .meta p', ['توصيات وتحليل لأسهم البورصة المصرية بالذكاء الاصطناعي، بنقطة دخول وخروج ووقف خسارة واضحين.',
+    'كل المشاريع في شاشة واحدة واضحة — لوحة تحكم لمتابعة المشاريع والمراحل والنمو في كل المجالات.',
+    'كل كود على بُعد لمسة — أكواد قابلة للبحث لأجهزة PS5 وXbox وPC، منظّمة ومتحقَّق منها ودائماً في متناول يدك.']],
   // experience
   ['#experience .eyebrow', ['الخبرات']],
   ['#experience h2', ['رحلتي حتى الآن.']],
@@ -1256,12 +1285,13 @@ const AR = [
   ['#work .eyebrow', ['أعمال مختارة']],
   ['#work h2', ['مشاريع أفتخر بها.']],
   ['#work .lead', ['بعض دراسات الحالة التي توضّح طريقة تفكيري، وليس فقط شكل التصميم.']],
-  ['#work .case .arrow', ['←', '←', '←', '←', '←']],
-  ['#work .case small', ['تصميم تطبيق iOS · دراسة حالة UI/UX', 'تطبيق iOS · بحث المستخدمين · هوية بصرية', 'منصة ويب · RTL · لوحات تحكم', 'لوحة تحكم ويب · تصميم واجهات', 'تطبيق جوال · دراسة حالة UI/UX']],
-  ['#work .case h3', ['NASR — تطبيق حجز طيران', 'نفسيتي — Nafsety', null, null, null]],
-  ['#work .case .meta p', ['جعل حجز السفر الجوي واضحاً وسريعاً وموثوقاً — تجربة iOS للمستخدمين الناطقين بالعربية تزيل التكاليف الخفية وتعقيدات الحجز.',
+  ['#work .case .arrow', ['←', '←', '←', '←', '←', '←']],
+  ['#work .case small', ['تطبيق Android · بحث المستخدمين · نظام تصميم', 'تطبيق iOS · بحث المستخدمين · هوية بصرية', 'منصة ويب · RTL · لوحات تحكم', 'تصميم تطبيق iOS · دراسة حالة UI/UX', 'لوحة تحكم ويب · تصميم واجهات', 'تطبيق جوال · دراسة حالة UI/UX']],
+  ['#work .case h3', ['بيان — Bayan', 'نفسيتي — Nafsety', null, 'NASR — تطبيق حجز طيران', null, null]],
+  ['#work .case .meta p', ['تطبيق الملف الصحي الموحّد — معلوماتك الصحية في مكان واحد، وتظل محدّثة ومتصلة بينك وبين طبيبك.',
     'رفيقك للصحة النفسية — تطبيق للعافية النفسية يراعي الثقافة، للناطقين بالعربية حول العالم.',
     'منصة واحدة تربط عيادات الأسنان والمعامل ومندوبي التوصيل — ثلاث لوحات تحكم حسب الدور، بالإضافة إلى صفحة هبوط.',
+    'جعل حجز السفر الجوي واضحاً وسريعاً وموثوقاً — تجربة iOS للمستخدمين الناطقين بالعربية تزيل التكاليف الخفية وتعقيدات الحجز.',
     'لوحة تحكم بسيطة للمخزون والمبيعات — مستويات المخزون، وتنبيهات النقص، والتقارير، وأحدث المبيعات في لمحة.',
     'يساعد السائقين على إيجاد أماكن انتظار متاحة بسرعة — وقت وتوتر وجهد أقل في شوارع المدينة المزدحمة.']],
   ['#work .btn-ghost', ['شاهد كل المشاريع على Behance ↗']],
@@ -1288,7 +1318,7 @@ const SAY_AR = {
   freelance: 'دي مشاريع حقيقية صمّمتها لعملاء كفري لانسر — من أول الفكرة لحد الشاشات النهائية. دوس على أي مشروع وشوف القصة كاملة!',
   work: 'ده الجزء المفضّل عندي — دراسات الحالة! كل مشروع فيهم بيوضّح المشكلة، وخطوات شغلي، والتصميم النهائي. دوس على أي مشروع واستكشفه بنفسك!',
   process: 'دي الطريقة اللي بشتغل بيها. كل مشروع بيمر بـ 5 خطوات أساسية، ومفيش حاجة بعملها بالتخمين — كل قرار مبني على فهم المستخدمين وتجربة التصميم واختباره.',
-  highlights: 'الفولدرات دي فيها أحلى حاجاتي! واحد فيه مشاريعي، والتاني فيه شهاداتي. قرّب الماوس عشان تشوف اللي جواه، ودوس عشان تفتح الصفحة كلها.',
+  highlights: 'الفولدرات دي فيها أحلى حاجاتي! واحد فيه مشاريعي، والتاني فيه شغلي الفري لانس مع العملاء، والتالت فيه شهاداتي. قرّب الماوس عشان تشوف اللي جواه، ودوس عشان تفتح الصفحة كلها.',
   services: 'يلا نشتغل سوا! اختار الخدمة اللي محتاجها، واحكيلي شوية عن فكرتك، وابعتهالي على واتساب أو الإيميل، وهرد عليك في أقرب وقت ✨',
   contact: 'وكده وصلنا لنهاية جولتنا! لو عجبك شغلي، ابعتلي وقولّي أهلاً! هكون مبسوطة أسمع عن مشروعك أو نتكلم سوا عن التصميم 💌'
 };
