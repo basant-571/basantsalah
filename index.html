@@ -70,6 +70,9 @@ header.scrolled{border-color:var(--line)}
 .nav ul a{padding:8px 12px;border-radius:999px;font-size:14.5px;color:var(--ink-2);transition:.2s;white-space:nowrap}
 .nav ul a:hover,.nav ul a.active{background:var(--rose-soft);color:var(--plum)}
 .menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--plum);cursor:pointer}
+/* "Services" stands out in the nav as the main call to action */
+.nav ul a.nav-cta{background:var(--plum);color:#fff;font-weight:700;margin-inline-start:6px}
+.nav ul a.nav-cta:hover,.nav ul a.nav-cta.active{background:var(--plum-2);color:#fff}
 
 /* ---------- Sections ---------- */
 section{padding:110px 0;position:relative}
@@ -481,6 +484,8 @@ html[data-theme=dark] .intro-girl img{filter:drop-shadow(0 24px 30px rgba(0,0,0,
 html[data-theme=dark] .btn-primary,html[data-theme=dark] .cert.featured .badge,html[data-theme=dark] .cert-filters button.on,
 html[data-theme=dark] .case:hover .arrow,html[data-theme=dark] .contact,html[data-theme=dark] .g-sound,html[data-theme=dark] .sel-box b,
 html[data-theme=dark] #figCursor span,html[data-theme=dark] .lang-btn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+html[data-theme=dark] .nav ul a.nav-cta{background:var(--brand);color:#fff}
+html[data-theme=dark] .nav ul a.nav-cta:hover,html[data-theme=dark] .nav ul a.nav-cta.active{background:var(--brand-2)}
 html[data-theme=dark] .btn-primary{box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
 html[data-theme=dark] .btn-primary:hover{background:var(--brand-2)}
 html[data-theme=dark] .contact{background:linear-gradient(150deg,#7d2544,#4e1527)}
@@ -498,8 +503,9 @@ html[data-theme=dark] .about-card .hand{background:rgba(168,60,95,.75)}
 
 /* ---------- Highlights: peekable folders ---------- */
 #highlights{padding-top:40px}
-.folders{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:56px;margin-top:56px}
-.folder{display:block;color:inherit}
+.folders{display:flex;flex-wrap:wrap;justify-content:center;gap:56px 44px;margin-top:56px}
+.folder{display:block;color:inherit;width:min(100%,330px)}
+[hidden]{display:none!important}
 .f-box{position:relative;height:250px}
 .f-back{position:absolute;inset:22px 0 0;background:var(--rose);border-radius:6px 24px 24px 24px}
 .f-back::before{content:"";position:absolute;left:0;top:-22px;width:44%;height:34px;background:var(--rose);border-radius:16px 16px 0 0}
@@ -535,7 +541,7 @@ html[data-theme=dark] .about-card .hand{background:rgba(168,60,95,.75)}
   .f-sheet:nth-child(2){transform:rotate(8deg) translate(26px,-26px)}
   .f-sheet:nth-child(3){transform:translateY(-34px)}
 }
-@media (max-width:760px){.folders{grid-template-columns:minmax(0,340px);gap:44px}}
+@media (max-width:760px){.folders{gap:44px}}
 html[dir=rtl] .f-back{border-radius:24px 6px 24px 24px}
 html[dir=rtl] .f-back::before{left:auto;right:0}
 html[dir=rtl] .f-cert h5{font-family:"Fraunces",serif}
@@ -699,10 +705,12 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <button class="menu-btn" aria-label="Menu" id="menuBtn">☰</button>
     <ul id="navList">
       <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#highlights">Work</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="#freelance">Freelance</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="#services" class="nav-cta">Services</a></li>
     </ul>
     </div>
   </div>
@@ -719,7 +727,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
       <p class="lead" style="margin-top:20px">I’m Basant Salah, a UI/UX Designer crafting thoughtful digital experiences for mobile apps and websites. I turn ideas into intuitive, visually compelling interfaces that balance user needs with business goals.</p>
       <div class="cta">
         <a href="#work" class="btn btn-primary">See my work →</a>
-        <a href="#contact" class="btn btn-ghost">Let's talk</a>
+        <a href="#services" class="btn btn-ghost">Request a service</a>
       </div>
       <div class="now">
         <span class="live">UI/UX Designer at <b>Uxperia</b></span>
@@ -735,6 +743,48 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <div class="hero-art reveal">
       <img class="portrait" src="basant.webp" alt="Portrait of Basant Salah">      <div class="float-chip" style="top:12%;left:-2%">🎨 Figma lover</div>
       <div class="float-chip" style="bottom:16%;right:-4%;animation-delay:1s">✦ User-first</div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS: folders you can peek into -->
+<section id="highlights" data-pose="think" data-say="These folders hold my favourite things! One has my projects and the other has my certificates. Hover to peek inside, and click to open the whole page.">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="eyebrow">Highlights</span><h2>A peek inside my work.</h2>
+      <p class="lead" style="margin:auto">Hover over a folder to peek inside, then click to open my projects or my certificates.</p></div>
+    <div class="folders">
+      <a class="folder reveal" href="#work" aria-label="Open my projects">
+        <div class="f-box">
+          <div class="f-back"></div>
+          <div class="f-papers">
+            <div class="f-sheet"><img src="dentbridge.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="nafsety.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="nasr.webp" alt="" loading="lazy"></div>
+          </div>
+          <div class="f-front"><div><b data-count="#work .case">5</b><span class="f-label">Projects</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
+        </div>
+        <span class="f-cta">Explore my projects →</span>
+      </a>
+      <a class="folder reveal" href="#freelance" aria-label="Open my freelance projects">
+        <div class="f-box">
+          <div class="f-back"></div>
+          <div class="f-papers"><!-- covers of the freelance projects go here --></div>
+          <div class="f-front"><div><b data-count="#freelance .case">0</b><span class="f-label">Freelance</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
+        </div>
+        <span class="f-cta">See my client work →</span>
+      </a>
+      <a class="folder reveal" href="#certificates" aria-label="Open my certificates">
+        <div class="f-box">
+          <div class="f-back"></div>
+          <div class="f-papers">
+            <div class="f-sheet f-photo"><img src="cert-css.jpg" alt="" loading="lazy"></div>
+            <div class="f-sheet f-photo"><img src="cert-ux-fundamentals.jpg" data-src-ar="cert-ux-fundamentals-ar.jpg" alt="" loading="lazy"></div>
+            <div class="f-sheet f-photo"><img src="cert-ux-edraak.jpg" data-src-ar="cert-ux-edraak-ar.jpg" alt="" loading="lazy"></div>
+          </div>
+          <div class="f-front"><div><b data-count="#certificates .cert">12</b><span class="f-label">Certificates</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
+        </div>
+        <span class="f-cta">Browse my certificates →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -762,40 +812,6 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
         <div class="edu-item"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg></div><div><b>Master's in Computer Science</b><span>Postgraduate studies</span></div><span class="pill live">In progress</span></div>
         <div class="edu-item"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></div><div><b>Bachelor's in Computer Science</b><span>Undergraduate degree</span></div><span class="pill">2025</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- HIGHLIGHTS: folders you can peek into -->
-<section id="highlights" data-pose="think" data-say="These folders hold my favourite things! One has my projects and the other has my certificates. Hover to peek inside, and click to open the whole page.">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center"><span class="eyebrow">Highlights</span><h2>A peek inside my work.</h2>
-      <p class="lead" style="margin:auto">Hover over a folder to peek inside, then click to open my projects or my certificates.</p></div>
-    <div class="folders">
-      <a class="folder reveal" href="#work" aria-label="Open my projects">
-        <div class="f-box">
-          <div class="f-back"></div>
-          <div class="f-papers">
-            <div class="f-sheet"><img src="dentbridge.webp" alt="" loading="lazy"></div>
-            <div class="f-sheet"><img src="nafsety.webp" alt="" loading="lazy"></div>
-            <div class="f-sheet"><img src="nasr.webp" alt="" loading="lazy"></div>
-          </div>
-          <div class="f-front"><div><b data-count="#work .case">5</b><span class="f-label">Projects</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
-        </div>
-        <span class="f-cta">Explore my projects →</span>
-      </a>
-      <a class="folder reveal" href="#certificates" aria-label="Open my certificates">
-        <div class="f-box">
-          <div class="f-back"></div>
-          <div class="f-papers">
-            <div class="f-sheet f-photo"><img src="cert-css.jpg" alt="" loading="lazy"></div>
-            <div class="f-sheet f-photo"><img src="cert-ux-fundamentals.jpg" data-src-ar="cert-ux-fundamentals-ar.jpg" alt="" loading="lazy"></div>
-            <div class="f-sheet f-photo"><img src="cert-ux-edraak.jpg" data-src-ar="cert-ux-edraak-ar.jpg" alt="" loading="lazy"></div>
-          </div>
-          <div class="f-front"><div><b data-count="#certificates .cert">12</b><span class="f-label">Certificates</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
-        </div>
-        <span class="f-cta">Browse my certificates →</span>
-      </a>
     </div>
   </div>
 </section>
@@ -941,6 +957,18 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
   </div>
 </section>
 
+<!-- FREELANCE: client projects (the tab stays hidden until it has at least one .case) -->
+<section id="freelance" class="subpage" data-pose="excited" data-say="These are real projects I designed for clients as a freelancer — from the first brief to the final screens. Click any project to see the full story.">
+  <div class="wrap">
+    <a class="page-back" href="#highlights">← Back to home</a>
+    <div class="reveal"><span class="eyebrow">Freelance</span><h2>Designed for real clients.</h2>
+      <p class="lead">Projects I designed for clients as a freelancer — real briefs, real deadlines, real users.</p></div>
+    <div class="work-grid">
+      <!-- freelance projects go here, same markup as the cards in #work -->
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section id="process" data-pose="smile" data-say="This is how I work. Every project follows these five steps, so nothing is guesswork — it's all based on users and testing.">
   <div class="wrap">
@@ -957,9 +985,8 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 </section>
 
 <!-- SERVICES: what I offer + request form -->
-<section id="services" class="subpage" data-pose="excited" data-say="Let's work together! Choose the service you need, tell me a little about your idea, and send it to me on WhatsApp or by email. I'll get back to you as soon as I can ✨">
+<section id="services" data-pose="excited" data-say="Let's work together! Choose the service you need, tell me a little about your idea, and send it to me on WhatsApp or by email. I'll get back to you as soon as I can ✨">
   <div class="wrap">
-    <a class="page-back" href="#highlights">← Back to home</a>
     <div class="reveal" style="text-align:center"><span class="eyebrow">Services</span><h2>Let's design your next product.</h2>
       <p class="lead" style="margin:auto">Pick what you need, tell me a little about your idea, and I'll get back to you as soon as I can.</p></div>
     <div class="svc-grid">
@@ -1143,12 +1170,12 @@ const AR = [
   ['#enterBtn', ['خذني في جولة ✨']],
   ['#skipBtn', ['تخطَّ الجولة']],
   ['.logo', ['بسنت صلاح <span>♡</span>']],
-  ['#navList a', ['الرئيسية', 'نبذة عني', 'أعمالي', 'خدماتي', 'تواصل']],
+  ['#navList a', ['الرئيسية', 'أعمالي', 'فري لانس', 'نبذة عني', 'خبراتي', 'تواصل', 'خدماتي']],
   // hero
   ['#home .tag', ['مصممة UI/UX ♡ حالمة ♡ أتعلّم دائماً']],
   ['#home h1', ['أصمّم تجارب <em>إنسانية</em>، بكسل تلو الآخر.']],
   ['#home .lead', ['أنا بسنت صلاح، مصممة UI/UX أصنع تجارب رقمية مدروسة لتطبيقات الجوال والمواقع. أحوّل الأفكار إلى واجهات سهلة الاستخدام وجذابة بصرياً، توازن بين احتياجات المستخدمين وأهداف العمل.']],
-  ['#home .cta a', ['شاهد أعمالي ←', 'لنتحدث']],
+  ['#home .cta a', ['شاهد أعمالي ←', 'اطلب خدمة']],
   ['#home .now > *', ['مصممة UI/UX في <b>Uxperia</b>', 'مطوّرة تطبيقات جوال بالذكاء الاصطناعي في <b>Alephic Labs</b> 🇺🇸 عن بُعد ↗', '📍 الزقازيق، مصر · عن بُعد']],
   ['#home .stats span', ['مشروع صمّمته', 'سنوات خبرة', 'أكواب قهوة']],
   ['#home .float-chip', ['🎨 أعشق Figma', '✦ المستخدم أولاً']],
@@ -1182,9 +1209,14 @@ const AR = [
   ['#highlights .eyebrow', ['مختارات']],
   ['#highlights h2', ['مختارات من أعمالي وشهاداتي.']],
   ['#highlights .lead', ['مرّر المؤشر فوق أي مجلد لتلقي نظرة على محتواه، ثم اضغط عليه لاستكشاف مشاريعي أو شهاداتي.']],
-  ['#highlights .f-label', ['المشاريع', 'الشهادات']],
-  ['#highlights .f-cta', ['استكشف مشاريعي ←', 'تصفّح شهاداتي ←']],
-  // experience  ['#experience .eyebrow', ['الخبرات']],
+  ['#highlights .f-label', ['المشاريع', 'فري لانس', 'الشهادات']],
+  ['#highlights .f-cta', ['استكشف مشاريعي ←', 'شوف شغلي مع العملاء ←', 'تصفّح شهاداتي ←']],
+  // freelance
+  ['#freelance .eyebrow', ['فري لانس']],
+  ['#freelance h2', ['مصمَّمة لعملاء حقيقيين.']],
+  ['#freelance .lead', ['مشاريع صمّمتها لعملاء كمصممة مستقلة — متطلبات حقيقية، ومواعيد تسليم حقيقية، ومستخدمون حقيقيون.']],
+  // experience
+  ['#experience .eyebrow', ['الخبرات']],
   ['#experience h2', ['رحلتي حتى الآن.']],
   ['#experience .lead', ['من التعلّم والإرشاد إلى تصميم وبناء منتجات حقيقية.']],
   ['#experience .job h3', ['مصممة UI/UX', 'مطوّرة تطبيقات جوال بالذكاء الاصطناعي', 'منحة UI/UX لمدة 6 شهور', 'إرشاد مهني في UI/UX', 'مرشدة UI/UX — تحدّي Nexera', 'منحة UI/UX', 'متدرّبة UI/UX']],
@@ -1253,6 +1285,7 @@ const SAY_AR = {
   experience: 'دي رحلتي لحد دلوقتي! من التدريب والتوجيه، للتصميم في Uxperia، ولحد بناء تطبيقات الذكاء الاصطناعي في Alephic Labs.',
   skills: 'دي مهاراتي المميزة! من البحث لحد تصميم النماذج الأولية عالية الدقة، وكمان الأدوات اللي بستخدمها كل يوم عشان أحوّل الأفكار لحاجات حقيقية.',
   certificates: 'دي الشهادات اللي حصلت عليها! من تصميم تجربة المستخدم لتطوير الواجهات والذكاء الاصطناعي، دايمًا بحب أتعلم وأطوّر من نفسي.',
+  freelance: 'دي مشاريع حقيقية صمّمتها لعملاء كفري لانسر — من أول الفكرة لحد الشاشات النهائية. دوس على أي مشروع وشوف القصة كاملة!',
   work: 'ده الجزء المفضّل عندي — دراسات الحالة! كل مشروع فيهم بيوضّح المشكلة، وخطوات شغلي، والتصميم النهائي. دوس على أي مشروع واستكشفه بنفسك!',
   process: 'دي الطريقة اللي بشتغل بيها. كل مشروع بيمر بـ 5 خطوات أساسية، ومفيش حاجة بعملها بالتخمين — كل قرار مبني على فهم المستخدمين وتجربة التصميم واختباره.',
   highlights: 'الفولدرات دي فيها أحلى حاجاتي! واحد فيه مشاريعي، والتاني فيه شهاداتي. قرّب الماوس عشان تشوف اللي جواه، ودوس عشان تفتح الصفحة كلها.',
@@ -1372,8 +1405,11 @@ const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 document.querySelectorAll('.reveal').forEach(el => { if (!el.closest('#home')) rio.observe(el); });
 addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 10));
 
-/* ---------- simple page switching: #work and #certificates open as their own page ---------- */
-const SUBPAGES = ['work', 'certificates', 'services'];
+/* ---------- simple page switching: #work, #freelance and #certificates open as their own page ---------- */
+// the Freelance tab (nav link + folder) only shows once it has at least one project card
+const hasFreelance = !!document.querySelector('#freelance .case');
+if (!hasFreelance) document.querySelectorAll('a[href="#freelance"]').forEach(a => { (a.closest('li') || a).hidden = true; });
+const SUBPAGES = hasFreelance ? ['work', 'freelance', 'certificates'] : ['work', 'certificates'];
 let homeY = 0, pageNow = null, firstRoute = true, tapX = innerWidth / 2, tapY = innerHeight / 2;
 addEventListener('pointerdown', e => { tapX = e.clientX; tapY = e.clientY; }, true);
 const curtain = $('#pageCurtain');
