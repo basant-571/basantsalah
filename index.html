@@ -766,9 +766,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
         <div class="f-box">
           <div class="f-back"></div>
           <div class="f-papers">
-            <div class="f-sheet"><img src="dentbridge.webp" alt="" loading="lazy"></div>
             <div class="f-sheet"><img src="nasr.webp" alt="" loading="lazy"></div>
             <div class="f-sheet"><img src="byan.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="enr.webp" alt="" loading="lazy"></div>
           </div>
           <div class="f-front"><div><b data-count="#work .case">5</b><span class="f-label">Projects</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
         </div>
@@ -943,7 +943,11 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <div class="reveal"><span class="eyebrow">Selected work</span><h2>Projects I'm proud of.</h2>
       <p class="lead">A few case studies showing how I think, not just how things look.</p></div>
     <div class="work-grid">
-      <a class="case featured reveal" href="https://www.behance.net/gallery/259721761/Byan-" target="_blank" rel="noopener">
+      <a class="case featured reveal" href="https://www.behance.net/gallery/260208875/ENR-Redesign" target="_blank" rel="noopener">
+        <div class="thumb"><img src="enr.webp" alt="Egyptian National Railways ticket app redesign cover" loading="lazy"></div>
+        <div class="meta"><span class="arrow">→</span><small>Android &amp; iOS · App Redesign · UX/UI Case Study</small><h3>ENR — Train Ticket App Redesign</h3><p>A calmer, trustworthy way to book a train in Egypt — find a train, pick a seat and pay with a wallet in under a minute.</p></div>
+      </a>
+      <a class="case reveal" href="https://www.behance.net/gallery/259721761/Byan-" target="_blank" rel="noopener">
         <div class="thumb"><img src="byan.webp" alt="Bayan unified health record app cover" loading="lazy"></div>
         <div class="meta"><span class="arrow">→</span><small>Android App · UX Research · Design System</small><h3>Bayan — بيان</h3><p>A unified health record app — all your medical information in one place, always up to date and connected between you and your doctor.</p></div>
       </a>
@@ -955,7 +959,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
         <div class="thumb"><img src="dentbridge.webp" alt="DentBridge platform cover" loading="lazy"></div>
         <div class="meta"><span class="arrow">→</span><small>Web Platform · RTL · Dashboards</small><h3>DentBridge</h3><p>One platform connecting dental clinics, labs and delivery reps — three role-based dashboards plus a landing page.</p></div>
       </a>
-      <a class="case featured reveal" href="https://www.behance.net/gallery/257059533/NASR-Flight-Booking-Mobile-App-UIUX-Case-Study" target="_blank" rel="noopener">
+      <a class="case reveal" href="https://www.behance.net/gallery/257059533/NASR-Flight-Booking-Mobile-App-UIUX-Case-Study" target="_blank" rel="noopener">
         <div class="thumb"><img src="nasr.webp" alt="NASR flight booking app cover" loading="lazy"></div>
         <div class="meta"><span class="arrow">→</span><small>iOS App Design · UI/UX Case Study</small><h3>NASR — Flight Booking App</h3><p>Making air travel booking clear, fast and trustworthy — an iOS experience for Arabic-speaking users that removes hidden costs and booking friction.</p></div>
       </a>
@@ -1294,10 +1298,11 @@ const AR = [
   ['#work .eyebrow', ['أعمال مختارة']],
   ['#work h2', ['مشاريع أفتخر بها.']],
   ['#work .lead', ['بعض دراسات الحالة التي توضّح طريقة تفكيري، وليس فقط شكل التصميم.']],
-  ['#work .case .arrow', ['←', '←', '←', '←', '←', '←']],
-  ['#work .case small', ['تطبيق Android · بحث المستخدمين · نظام تصميم', 'تطبيق iOS · بحث المستخدمين · هوية بصرية', 'منصة ويب · RTL · لوحات تحكم', 'تصميم تطبيق iOS · دراسة حالة UI/UX', 'لوحة تحكم ويب · تصميم واجهات', 'تطبيق جوال · دراسة حالة UI/UX']],
-  ['#work .case h3', ['بيان — Bayan', 'نفسيتي — Nafsety', null, 'NASR — تطبيق حجز طيران', null, null]],
-  ['#work .case .meta p', ['تطبيق الملف الصحي الموحّد — معلوماتك الصحية في مكان واحد، وتظل محدّثة ومتصلة بينك وبين طبيبك.',
+  ['#work .case .arrow', ['←', '←', '←', '←', '←', '←', '←']],
+  ['#work .case small', ['Android وiOS · إعادة تصميم تطبيق · دراسة حالة UX/UI', 'تطبيق Android · بحث المستخدمين · نظام تصميم', 'تطبيق iOS · بحث المستخدمين · هوية بصرية', 'منصة ويب · RTL · لوحات تحكم', 'تصميم تطبيق iOS · دراسة حالة UI/UX', 'لوحة تحكم ويب · تصميم واجهات', 'تطبيق جوال · دراسة حالة UI/UX']],
+  ['#work .case h3', ['سكك حديد مصر — إعادة تصميم تطبيق التذاكر', 'بيان — Bayan', 'نفسيتي — Nafsety', null, 'NASR — تطبيق حجز طيران', null, null]],
+  ['#work .case .meta p', ['طريقة أهدأ وأوثق لحجز القطارات في مصر — ابحث عن قطارك، واختر مقعدك، وادفع بالمحفظة في أقل من دقيقة.',
+    'تطبيق الملف الصحي الموحّد — معلوماتك الصحية في مكان واحد، وتظل محدّثة ومتصلة بينك وبين طبيبك.',
     'رفيقك للصحة النفسية — تطبيق للعافية النفسية يراعي الثقافة، للناطقين بالعربية حول العالم.',
     'منصة واحدة تربط عيادات الأسنان والمعامل ومندوبي التوصيل — ثلاث لوحات تحكم حسب الدور، بالإضافة إلى صفحة هبوط.',
     'جعل حجز السفر الجوي واضحاً وسريعاً وموثوقاً — تجربة iOS للمستخدمين الناطقين بالعربية تزيل التكاليف الخفية وتعقيدات الحجز.',
