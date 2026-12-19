@@ -778,9 +778,9 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
         <div class="f-box">
           <div class="f-back"></div>
           <div class="f-papers">
-            <div class="f-sheet"><img src="cipher.webp" alt="" loading="lazy"></div>
             <div class="f-sheet"><img src="agency-dashboard.webp" alt="" loading="lazy"></div>
             <div class="f-sheet"><img src="rashahli.webp" alt="" loading="lazy"></div>
+            <div class="f-sheet"><img src="trendy-store.webp" alt="" loading="lazy"></div>
           </div>
           <div class="f-front"><div><b data-count="#freelance .case">0</b><span class="f-label">Freelance</span></div><i class="f-dots" aria-hidden="true">•••</i></div>
         </div>
@@ -985,8 +985,12 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
     <div class="reveal"><span class="eyebrow">Freelance</span><h2>Designed for real clients.</h2>
       <p class="lead">Projects I designed for clients as a freelancer — real briefs, real deadlines, real users.</p></div>
     <div class="work-grid">
-      <!-- links go to the Behance service each client ordered -->
-      <a class="case featured reveal" href="https://www.behance.net/basantsalah148/services/923695/3-UI-UX-Figma" target="_blank" rel="noopener">
+      <!-- links go to the service each client ordered (Behance / Nafezly) -->
+      <a class="case reveal" href="https://nafezly.com/service/95490-%D8%B3%D8%A3%D8%B5%D9%85%D9%85-%D9%84%D9%88%D8%AD%D8%A9-%D8%AA%D8%AD%D9%83%D9%85-Dashboard-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-Figma" target="_blank" rel="noopener">
+        <div class="thumb"><img src="trendy-store.webp" alt="Trendy Store sales dashboard cover" loading="lazy" style="object-position:top"></div>
+        <div class="meta"><span class="arrow">→</span><small>Web Dashboard · UI/UX Design · Arabic RTL</small><h3>Trendy Store — Sales Dashboard</h3><span class="client">Ordered via Nafezly</span><p>All your sales on one screen — daily sales, orders, best days and products for a clothing store, at a glance.</p></div>
+      </a>
+      <a class="case reveal" href="https://www.behance.net/basantsalah148/services/923695/3-UI-UX-Figma" target="_blank" rel="noopener">
         <div class="thumb"><img src="rashahli.webp" alt="Rashahli stock recommendations app cover" loading="lazy"></div>
         <div class="meta"><span class="arrow">→</span><small>Mobile App · Redesign · Arabic RTL</small><h3>Rashahli — رشحلي</h3><span class="client">Client · Ibrahim Elgohry</span><p>AI-powered recommendations and analysis for Egyptian stock market shares — with clear entry, exit and stop-loss points.</p></div>
       </a>
@@ -1250,11 +1254,12 @@ const AR = [
   ['#freelance .eyebrow', ['فري لانس']],
   ['#freelance h2', ['مصمَّمة لعملاء حقيقيين.']],
   ['#freelance .lead', ['مشاريع صمّمتها لعملاء كمصممة مستقلة — متطلبات حقيقية، ومواعيد تسليم حقيقية، ومستخدمون حقيقيون.']],
-  ['#freelance .case .arrow', ['←', '←', '←']],
-  ['#freelance .case small', ['تطبيق جوال · إعادة تصميم · عربي RTL', 'لوحة تحكم ويب · تصميم UI/UX', 'تطبيق جوال · iOS وAndroid · الوضع الداكن']],
-  ['#freelance .case h3', ['رشحلي — Rashahli', null, null]],
-  ['#freelance .case .client', ['العميل · Ibrahim Elgohry', 'العميل · Alephic Labs', 'العميل · Alephic Labs']],
-  ['#freelance .case .meta p', ['توصيات وتحليل لأسهم البورصة المصرية بالذكاء الاصطناعي، بنقطة دخول وخروج ووقف خسارة واضحين.',
+  ['#freelance .case .arrow', ['←', '←', '←', '←']],
+  ['#freelance .case small', ['لوحة تحكم ويب · تصميم UI/UX · عربي RTL','تطبيق جوال · إعادة تصميم · عربي RTL', 'لوحة تحكم ويب · تصميم UI/UX', 'تطبيق جوال · iOS وAndroid · الوضع الداكن']],
+  ['#freelance .case h3', ['Trendy Store — لوحة متابعة المبيعات','رشحلي — Rashahli', null, null]],
+  ['#freelance .case .client', ['طُلبت عبر نفذلي','العميل · Ibrahim Elgohry', 'العميل · Alephic Labs', 'العميل · Alephic Labs']],
+  ['#freelance .case .meta p', ['كل مبيعاتك في شاشة واحدة — المبيعات اليومية والطلبات وأفضل الأيام والمنتجات لمتجر ملابس، في لمحة.',
+'توصيات وتحليل لأسهم البورصة المصرية بالذكاء الاصطناعي، بنقطة دخول وخروج ووقف خسارة واضحين.',
     'كل المشاريع في شاشة واحدة واضحة — لوحة تحكم لمتابعة المشاريع والمراحل والنمو في كل المجالات.',
     'كل كود على بُعد لمسة — أكواد قابلة للبحث لأجهزة PS5 وXbox وPC، منظّمة ومتحقَّق منها ودائماً في متناول يدك.']],
   // experience
