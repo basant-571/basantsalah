@@ -89,11 +89,13 @@ h2{font-family:"Fraunces",serif;font-size:clamp(32px,4.6vw,52px);line-height:1.1
 /* entrances: things fly in, tilted in 3D and blurred, then snap into place with a bounce.
    JS gives grid items a side (rv-left / rv-right / rv-zoom) and adds .done once they have landed */
 body{overflow-x:clip}
-.reveal{opacity:0;transform:perspective(1000px) translateY(100px) rotateX(18deg) scale(.9);transform-origin:50% 0;filter:blur(10px)}
-.reveal.rv-left{transform:perspective(1000px) translateX(-150px) rotateY(16deg) rotate(-4deg) scale(.9)}
-.reveal.rv-right{transform:perspective(1000px) translateX(150px) rotateY(-16deg) rotate(4deg) scale(.9)}
-.reveal.rv-zoom{transform:scale(.62) rotate(-3deg)}
-.reveal:not(.done){transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform 1.2s cubic-bezier(.16,1.32,.3,1), filter 1s ease}
+.reveal{opacity:0;transform:perspective(1200px) translateY(70px) rotateX(10deg) scale(.95);transform-origin:50% 0;filter:blur(6px)}
+.reveal.rv-left{transform:perspective(1200px) translateX(-90px) rotateY(9deg) rotate(-1.5deg) scale(.95)}
+.reveal.rv-right{transform:perspective(1200px) translateX(90px) rotateY(-9deg) rotate(1.5deg) scale(.95)}
+.reveal.rv-zoom{transform:scale(.86)}
+/* big picture cards skip the blur: it is heavy to draw and the curtain already hides them */
+.case.reveal,.folder.reveal,.cert.reveal{filter:none}
+.reveal:not(.done){transition:opacity .8s cubic-bezier(.25,.8,.25,1), transform 1.05s cubic-bezier(.22,1.18,.36,1), filter .8s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
 /* CV button: always moving so it is easy to spot */
 .btn-cv{position:relative;overflow:hidden;isolation:isolate;color:#fff;font-weight:700;
@@ -107,6 +109,12 @@ body{overflow-x:clip}
 html[dir=rtl] .btn-cv .cv-arrow{animation-name:cvNudgeRtl}
 .contact .btn-cv{color:#6e1f35;background-image:linear-gradient(120deg,#fff,#ffd9e4,#fff);box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
 .contact .btn-cv::after{background:linear-gradient(105deg,transparent 35%,rgba(192,88,122,.3) 50%,transparent 65%)}
+/* service button: same look, its own rhythm so the two shine one after the other */
+.btn-svc,.btn-svc::after,.btn-svc .cv-ic,.btn-svc .cv-arrow{animation-delay:-1.5s}
+.btn-svc .cv-arrow{animation-name:cvSlide}
+html[dir=rtl] .btn-svc .cv-arrow{animation-name:cvSlideRtl}
+@keyframes cvSlide{50%{transform:translateX(4px)}}
+@keyframes cvSlideRtl{50%{transform:translateX(-4px)}}
 @keyframes cvShift{50%{background-position:100% 0}}
 @keyframes cvBreath{50%{box-shadow:0 0 0 7px rgba(217,160,166,.38),0 12px 26px -10px #6e1f35}}
 @keyframes cvShine{0%,50%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
@@ -385,14 +393,29 @@ section.sel .frame-tag{color:var(--plum-2)}
 .case.reveal:not(.done) .thumb img{transform:scale(1.4);transition:transform 1.9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0ms) + 250ms)}
 .case.reveal.in:not(.done) .thumb img{transform:none}
 /* section labels pop, headings rise word by word from behind a mask */
-.reveal:not(.done) .eyebrow{transition:transform .8s cubic-bezier(.3,1.8,.5,1), opacity .5s;transition-delay:calc(var(--d,0ms) + 120ms)}
+.reveal:not(.done) .eyebrow{transition:transform .8s cubic-bezier(.3,1.5,.5,1), opacity .5s;transition-delay:calc(var(--d,0ms) + 120ms)}
 .reveal:not(.in) .eyebrow{opacity:0;transform:scale(.3) rotate(-14deg)}
 h2 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .16em;margin:-.12em -.05em -.16em}
-h2 .w2{display:inline-block;transform:translateY(120%) rotate(9deg);transform-origin:0 100%;
-  transition:transform 1.05s cubic-bezier(.16,1.25,.3,1);transition-delay:calc(var(--d,0ms) + var(--i) * 75ms + 180ms)}
+h2 .w2{display:inline-block;transform:translateY(115%) rotate(5deg);transform-origin:0 100%;
+  transition:transform .95s cubic-bezier(.22,1.12,.36,1);transition-delay:calc(var(--d,0ms) + var(--i) * 70ms + 160ms)}
 .reveal.in h2 .w2{transform:none}
-/* grids lean a little with the speed of the scroll */
-.work-grid,.cert-grid{transform:skewY(var(--skew,0deg))}
+/* folders: the papers drop into the folder one by one, and the folder squashes as each lands */
+.f-sheet:nth-child(1){--rest:rotate(-7deg) translate(-8px,10px);--spin:-28deg}
+.f-sheet:nth-child(2){--rest:rotate(5deg) translate(8px,6px);--spin:24deg}
+.f-sheet:nth-child(3){--rest:translateY(0);--spin:-10deg}
+.folder:nth-child(2){--fd:.18s}.folder:nth-child(3){--fd:.36s}
+.folder.reveal.in .f-sheet{animation:fDrop .95s cubic-bezier(.33,1,.5,1) backwards;animation-delay:calc(var(--fd,0s) + .45s)}
+.folder.reveal.in .f-sheet:nth-child(2){animation-delay:calc(var(--fd,0s) + .7s)}
+.folder.reveal.in .f-sheet:nth-child(3){animation-delay:calc(var(--fd,0s) + .95s)}
+.folder.reveal.in .f-front{animation:fBump 1.4s ease-out backwards;animation-delay:calc(var(--fd,0s) + .85s)}
+@keyframes fDrop{
+  0%{opacity:0;transform:translateY(-230px) rotate(var(--spin)) scale(.92)}
+  18%{opacity:1}
+  62%{transform:translateY(22px) var(--rest)}
+  80%{transform:translateY(-6px) var(--rest)}
+  100%{transform:var(--rest)}}
+@keyframes fBump{0%,100%{transform:none}12%{transform:scale(1.03,.95)}24%{transform:none}
+  42%{transform:scale(1.025,.96)}54%{transform:none}72%{transform:scale(1.02,.97)}84%{transform:none}}
 
 /* ---------- Figma-style cursor ---------- */
 html.fig-cursor, html.fig-cursor *{cursor:none!important}
@@ -589,9 +612,9 @@ html[data-theme=dark] .about-card .hand{background:rgba(168,60,95,.75)}
 .folder:focus-visible{outline:none}.folder:focus-visible .f-front{outline:2px solid var(--plum);outline-offset:3px}
 /* phones: no hover, so the papers sit a little raised to show what's inside */
 @media (hover:none){
-  .f-sheet:nth-child(1){transform:rotate(-10deg) translate(-26px,-22px)}
-  .f-sheet:nth-child(2){transform:rotate(8deg) translate(26px,-26px)}
-  .f-sheet:nth-child(3){transform:translateY(-34px)}
+  .f-sheet:nth-child(1){--rest:rotate(-10deg) translate(-26px,-22px);transform:var(--rest)}
+  .f-sheet:nth-child(2){--rest:rotate(8deg) translate(26px,-26px);transform:var(--rest)}
+  .f-sheet:nth-child(3){--rest:translateY(-34px);transform:var(--rest)}
 }
 @media (max-width:760px){.folders{gap:44px}}
 html[dir=rtl] .f-back{border-radius:24px 6px 24px 24px}
@@ -695,7 +718,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 @media (max-width:900px){ html[dir=rtl] .about-card .peek{right:-10px} }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}
-  .reveal .thumb{clip-path:none!important}.reveal .eyebrow,h2 .w2{opacity:1!important;transform:none!important}}
+  .reveal .thumb{clip-path:none!important}.f-sheet,.f-front{animation:none!important}.reveal .eyebrow,h2 .w2{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -704,6 +727,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
     <!-- freelance platforms -->
     <symbol id="p-behance" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0057ff"/><path fill="#fff" transform="translate(5.04 5.04) scale(.58)" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></symbol>
     <symbol id="p-nafezly" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0194fe"/><path d="M6.35 12A5.65 5.65 0 1 0 14.95 7.22" fill="none" stroke="#fff" stroke-width="2.7"/><circle cx="12" cy="12" r="2.44" fill="#fff"/></symbol>
@@ -783,7 +807,7 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
       <p class="lead" style="margin-top:20px">I’m Basant Salah, a UI/UX Designer crafting thoughtful digital experiences for mobile apps and websites. I turn ideas into intuitive, visually compelling interfaces that balance user needs with business goals.</p>
       <div class="cta">
         <a href="#work" class="btn btn-primary">See my work →</a>
-        <a href="#services" class="btn btn-ghost">Request a service</a>
+        <a href="#services" class="btn btn-cv btn-svc"><svg class="cv-ic" aria-hidden="true"><use href="#i-spark"/></svg><span>Request a service</span><i class="cv-arrow">→</i></a>
         <a href="https://drive.google.com/file/d/17nfNRYoZJZhZWcYrd_BaPU-zJGeQmW2_/view" class="btn btn-cv" target="_blank" rel="noopener"><svg class="cv-ic" aria-hidden="true"><use href="#i-cv"/></svg><span>View my CV</span><i class="cv-arrow">↗</i></a>
       </div>
       <div class="now">
@@ -1263,7 +1287,7 @@ const AR = [
   ['#home .tag', ['مصممة UI/UX ♡ حالمة ♡ أتعلّم دائماً']],
   ['#home h1', ['أصمّم تجارب <em>إنسانية</em>، بكسل تلو الآخر.']],
   ['#home .lead', ['أنا بسنت صلاح، مصممة UI/UX أصنع تجارب رقمية مدروسة لتطبيقات الجوال والمواقع. أحوّل الأفكار إلى واجهات سهلة الاستخدام وجذابة بصرياً، توازن بين احتياجات المستخدمين وأهداف العمل.']],
-  ['#home .cta a', ['شاهد أعمالي ←', 'اطلب خدمة', '<svg class="cv-ic" aria-hidden="true"><use href="#i-cv"/></svg><span>سيرتي الذاتية</span><i class="cv-arrow">↖</i>']],
+  ['#home .cta a', ['شاهد أعمالي ←', '<svg class="cv-ic" aria-hidden="true"><use href="#i-spark"/></svg><span>اطلب خدمة</span><i class="cv-arrow">←</i>','<svg class="cv-ic" aria-hidden="true"><use href="#i-cv"/></svg><span>سيرتي الذاتية</span><i class="cv-arrow">↖</i>']],
   ['#home .now > *', ['مصممة UI/UX في <b>Uxperia</b>', 'مطوّرة تطبيقات جوال بالذكاء الاصطناعي في <b>Alephic Labs</b> 🇺🇸 عن بُعد ↗', '📍 الزقازيق، مصر · عن بُعد']],
   ['#home .stats span', ['مشروع صمّمته', 'سنوات خبرة', 'أكواب قهوة']],
   ['#home .float-chip', ['🎨 أعشق Figma', '✦ المستخدم أولاً']],
@@ -1709,23 +1733,20 @@ document.querySelectorAll('.reveal').forEach(el => {
   const land = () => { if (el.classList.contains('in')) el.classList.add('done'); };
   el.addEventListener('transitionend', e => { if (e.target === el && e.propertyName === 'opacity') land(); });
   new MutationObserver(() => {
-    if (!el.classList.contains('in')) { el.classList.remove('done'); clearTimeout(t); }
+    // only touch the class when it really changes: even a no-op remove() rewrites the attribute and would call this observer again forever
+    if (!el.classList.contains('in')) { clearTimeout(t); if (el.classList.contains('done')) el.classList.remove('done'); }
     else if (!el.classList.contains('done')) { clearTimeout(t); t = setTimeout(land, 2800); }
   }).observe(el, { attributes: true, attributeFilter: ['class'] });
 });
 
-// hero picture drifts slower than the page; grids lean with scroll speed
+// hero picture drifts slower than the page (one update per frame at most)
 if (!calm) {
-  const art = $('.hero-art'); let last = scrollY, skew = 0, running = false;
-  const step = () => {
-    const v = scrollY - last; last = scrollY;
-    skew += (Math.max(-3.5, Math.min(3.5, v * .12)) - skew) * .14;
-    document.documentElement.style.setProperty('--skew', skew.toFixed(2) + 'deg');
-    if (art && scrollY < innerHeight * 1.2) art.style.translate = `0 ${(scrollY * .22).toFixed(1)}px`;
-    if (Math.abs(skew) > .02 || Math.abs(v) > 0) requestAnimationFrame(step);
-    else { running = false; document.documentElement.style.setProperty('--skew', '0deg'); }
-  };
-  addEventListener('scroll', () => { if (!running) { running = true; requestAnimationFrame(step); } }, { passive: true });
+  const art = $('.hero-art'); let queued = false;
+  addEventListener('scroll', () => {
+    if (queued || !art) return; queued = true;
+    requestAnimationFrame(() => { queued = false;
+      if (scrollY < innerHeight * 1.2) art.style.translate = `0 ${(scrollY * .18).toFixed(1)}px`; });
+  }, { passive: true });
 }
 
 // numbers count up when the stats come into view
