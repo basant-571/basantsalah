@@ -54,6 +54,28 @@ a{color:inherit;text-decoration:none}
 .caret::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite;color:var(--rose)}
 .sparkle{position:absolute;color:var(--rose);font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
 
+/* home hero is "designed live" by a team of Figma cursors: each one selects a layer, clicks, and it appears.
+   JS adds .hbuild to #home, then .hb-on to every [data-hb] layer as it is placed */
+#home.hbuild .reveal{opacity:1;transform:none;filter:none}
+#home.hbuild [data-hb]{transition:opacity .4s ease, transform .65s cubic-bezier(.3,1.5,.5,1)}
+#home.hbuild [data-hb]:not(.hb-on){opacity:0;transform:scale(.88)}
+#home.hbuild h1:not(.hb-on) .w{opacity:0;transform:translateY(.55em) rotate(4deg)}
+#home.hbuild h1:not(.hb-on) em::after{transform:scaleX(0)}
+.hb-sel{position:absolute;left:0;top:0;width:0;height:0;z-index:70;pointer-events:none;border:1.5px solid var(--c);opacity:0;
+  transition-property:left,top,width,height,opacity;transition-timing-function:cubic-bezier(.6,0,.3,1)}
+.hb-sel.on{opacity:1}
+.hb-sel i{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--c)}
+.hb-sel i:nth-child(1){left:-5px;top:-5px}.hb-sel i:nth-child(2){right:-5px;top:-5px}
+.hb-sel i:nth-child(3){left:-5px;bottom:-5px}.hb-sel i:nth-child(4){right:-5px;bottom:-5px}
+.hb-sel b{position:absolute;left:-1px;bottom:calc(100% + 6px);background:var(--c);color:#fff;
+  font:600 11px/1 "DM Sans",sans-serif;padding:4px 7px;border-radius:4px;white-space:nowrap;direction:ltr}
+.hb-cur{position:absolute;left:0;top:0;z-index:71;pointer-events:none;opacity:0;
+  transition-property:transform,opacity;transition-timing-function:cubic-bezier(.65,0,.3,1)}
+.hb-cur.on{opacity:1}
+.hb-cur svg{display:block;margin:-2px 0 0 -2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));transition:transform .12s}
+.hb-cur.press svg{transform:scale(.8)}
+.hb-cur span{position:absolute;left:16px;top:20px;white-space:nowrap;background:var(--c);color:#fff;font:600 12.5px/1 "DM Sans",sans-serif;padding:5px 9px;border-radius:6px 999px 999px 999px}
+html[dir=rtl] .hb-cur span{font-family:"Tajawal",sans-serif;font-weight:700}
 @keyframes rise{to{transform:none;opacity:1}}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -802,28 +824,29 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 <section id="home" data-pose="laptop" data-say="This is my home page! I design digital products that feel simple, kind and easy to use. Scroll down and I'll walk you through everything.">
   <div class="wrap hero">
     <div class="reveal">
-      <div class="tag">UI/UX Designer ♡ Dreamer ♡ Learner</div>
-      <h1>Designing <em>human</em> experiences, one pixel at a time.</h1>
-      <p class="lead" style="margin-top:20px">I’m Basant Salah, a UI/UX Designer crafting thoughtful digital experiences for mobile apps and websites. I turn ideas into intuitive, visually compelling interfaces that balance user needs with business goals.</p>
-      <div class="cta">
+      <div class="tag" data-hb>UI/UX Designer ♡ Dreamer ♡ Learner</div>
+      <h1 data-hb>Designing <em>human</em> experiences, one pixel at a time.</h1>
+      <p class="lead" data-hb style="margin-top:20px">I’m Basant Salah, a UI/UX Designer crafting thoughtful digital experiences for mobile apps and websites. I turn ideas into intuitive, visually compelling interfaces that balance user needs with business goals.</p>
+      <div class="cta" data-hb>
         <a href="#work" class="btn btn-primary">See my work →</a>
         <a href="#services" class="btn btn-cv btn-svc"><svg class="cv-ic" aria-hidden="true"><use href="#i-spark"/></svg><span>Request a service</span><i class="cv-arrow">→</i></a>
         <a href="https://drive.google.com/file/d/17nfNRYoZJZhZWcYrd_BaPU-zJGeQmW2_/view" class="btn btn-cv" target="_blank" rel="noopener"><svg class="cv-ic" aria-hidden="true"><use href="#i-cv"/></svg><span>View my CV</span><i class="cv-arrow">↗</i></a>
       </div>
-      <div class="now">
+      <div class="now" data-hb>
         <span class="live">UI/UX Designer at <b>Uxperia</b></span>
         <a href="https://www.alephiclabs.com/" target="_blank" rel="noopener">AI Mobile App Developer at <b>Alephic Labs</b> 🇺🇸 Remote ↗</a>
         <span>📍 Zagazig, Egypt · Remote</span>
       </div>
-      <div class="stats">
+      <div class="stats" data-hb>
         <div><b>20+</b><span>Projects designed</span></div>
         <div><b>2+</b><span>Years of experience</span></div>
         <div><b>∞</b><span>Cups of coffee</span></div>
       </div>
     </div>
-    <div class="hero-art reveal">
-      <img class="portrait" src="basant.webp" alt="Portrait of Basant Salah">      <div class="float-chip" style="top:12%;left:-2%">🎨 Figma lover</div>
-      <div class="float-chip" style="bottom:16%;right:-4%;animation-delay:1s">✦ User-first</div>
+    <div class="hero-art reveal" data-hb>
+      <img class="portrait" src="basant.webp" alt="Portrait of Basant Salah">
+      <div class="float-chip" data-hb style="top:12%;left:-2%">🎨 Figma lover</div>
+      <div class="float-chip" data-hb style="bottom:16%;right:-4%;animation-delay:1s">✦ User-first</div>
     </div>
   </div>
 </section>
@@ -1492,7 +1515,8 @@ function startSite(withGuide) {
   if (withGuide) setTimeout(() => { guide.classList.add('on'); observe(); }, voiceOn ? 1900 : 500);
   else { guide.classList.add('on'); gBubble.classList.add('hide'); observe(true); }
   document.querySelectorAll('#home .reveal').forEach(el => el.classList.add('in'));
-  setTimeout(() => document.querySelectorAll('.stats b').forEach(b => statIO.observe(b)), 600);
+  // the hero is designed live by several cursors; the numbers count up once their layer is placed
+  if (!heroBuild()) setTimeout(() => document.querySelectorAll('.stats b').forEach(b => statIO.observe(b)), 600);
 }
 $('#enterBtn').onclick = () => startSite(true);
 $('#skipBtn').onclick = () => startSite(false);
@@ -1747,6 +1771,83 @@ if (!calm) {
     requestAnimationFrame(() => { queued = false;
       if (scrollY < innerHeight * 1.2) art.style.translate = `0 ${(scrollY * .18).toFixed(1)}px`; });
   }, { passive: true });
+}
+
+/* ---------- hero built live by a team of Figma cursors ----------
+   Each cursor works on its own layers at the same time: it selects a layer (coloured box + label),
+   clicks, and the layer appears. Any scroll, click or key press finishes everything at once. */
+if (!calm) $('#home').classList.add('hbuild');
+let heroBuilt = calm;
+function heroBuild() {
+  const home = $('#home');
+  if (heroBuilt) return false; heroBuilt = true;
+  const layers = [...home.querySelectorAll('[data-hb]')];
+  const countUp = () => document.querySelectorAll('.stats b').forEach(b => statIO.observe(b));
+  if (document.body.classList.contains('page-view')) { layers.forEach(l => l.classList.add('hb-on')); home.classList.remove('hbuild'); return false; }
+
+  const ar = lang === 'ar', W = innerWidth, H = innerHeight;
+  let fast = false; const pending = [], made = [];
+  const wait = ms => fast ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, ms); pending.push(() => { clearTimeout(t); r(); }); });
+  const P = el => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+  const q = s => home.querySelector(s), chips = home.querySelectorAll('.float-chip');
+
+  async function member(name, color, from, delay, steps, exit) {
+    const c = document.createElement('div'), s = document.createElement('div');
+    c.className = 'hb-cur'; s.className = 'hb-sel';
+    c.style.setProperty('--c', color); s.style.setProperty('--c', color);
+    c.innerHTML = `<svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2 L2 20 L7.2 15.2 L10.6 22.4 L13.6 21 L10.3 14 L17.4 13.6 Z" fill="${color}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${name}</span>`;
+    s.innerHTML = '<i></i><i></i><i></i><i></i><b></b>';
+    document.body.append(s, c); made.push(c, s);
+    const tag = s.querySelector('b');
+    const to = (x, y, ms) => { c.style.transitionDuration = ms + 'ms, 250ms'; c.style.transform = `translate(${x}px,${y}px)`; return wait(ms); };
+    const box = (r, ms, label) => {
+      s.style.transitionDuration = ms + 'ms';
+      Object.assign(s.style, { left: r.x - 5 + 'px', top: r.y - 5 + 'px', width: r.w + 10 + 'px', height: r.h + 10 + 'px' });
+      tag.textContent = label; s.classList.add('on');
+    };
+    const click = async () => { c.classList.add('press'); await wait(120); c.classList.remove('press'); };
+    c.style.transitionDuration = '0ms'; c.style.transform = `translate(${from[0]}px,${from[1] + scrollY}px)`;
+    await wait(delay); c.classList.add('on');
+    for (const [el, label, opts = {}] of steps) {
+      if (!el) continue;
+      const r = P(el);
+      if (opts.draw) {               // drag out a new frame from its corner
+        await to(r.x, r.y, 480); await click();
+        s.style.transitionDuration = '0ms';
+        Object.assign(s.style, { left: r.x - 5 + 'px', top: r.y - 5 + 'px', width: '0px', height: '0px' }); void s.offsetWidth;
+        box(r, 620, label); await to(r.x + r.w, r.y + r.h, 620);
+      } else {
+        box(r, 380, label); await to(r.x + Math.min(r.w * .62, r.w - 10), r.y + r.h * .55, 380); await click();
+      }
+      el.classList.add('hb-on'); opts.then && opts.then();
+      await wait(opts.hold || 260);
+    }
+    s.classList.remove('on'); await to(exit[0], exit[1] + scrollY, 600); c.classList.remove('on');
+  }
+
+  const ff = () => { if (fast) return; fast = true; pending.splice(0).forEach(f => f()); };
+  const stopOn = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  stopOn.forEach(e => addEventListener(e, ff, { passive: true }));
+
+  Promise.all([
+    // Basant draws the picture frame, then drops in the two stickers
+    member(ar ? 'بسنت' : 'Basant', '#6e1f35', [W + 40, H * .35], 150, [
+      [q('.hero-art'), 'basant.webp', { draw: true, hold: 420 }],
+      [chips[0], 'Sticker'], [chips[1], 'Sticker']], [W + 60, H * .8]),
+    // typography: the tag line, the big headline (words rise in), then the paragraph
+    member('Type', '#0d99ff', [-40, H * .25], 300, [
+      [q('.hero .tag'), 'Caveat · 28'], [q('.hero h1'), 'H1 · Fraunces', { hold: 650 }], [q('.hero .lead'), 'Body · DM Sans']], [-60, H * .6]),
+    // the buttons, then the "now" chips
+    member('UI', '#9747ff', [W * .3, H + 40], 900, [
+      [q('.hero .cta'), 'Buttons · Auto layout', { hold: 380 }], [q('.hero .now'), 'Chips']], [W * .2, H + 60]),
+    // the numbers, which start counting as soon as they land
+    member('UX', '#14ae5c', [W * .55, H + 40], 1500, [
+      [q('.hero .stats'), 'Stats', { then: countUp }]], [W * .6, H + 60])
+  ]).finally(() => {
+    layers.forEach(l => l.classList.add('hb-on')); countUp();
+    made.forEach(m => m.remove()); stopOn.forEach(e => removeEventListener(e, ff));
+  });
+  return true;
 }
 
 // numbers count up when the stats come into view
