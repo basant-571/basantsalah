@@ -86,8 +86,14 @@ section{padding:110px 0;position:relative}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);background:var(--rose-soft);padding:6px 14px;border-radius:999px}
 h2{font-family:"Fraunces",serif;font-size:clamp(32px,4.6vw,52px);line-height:1.1;margin:18px 0 14px}
 .lead{font-size:18px;color:var(--ink-2);max-width:560px}
-.reveal{opacity:0;transform:translateY(64px) scale(.94);filter:blur(8px);
-  transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.18,1.25,.4,1), filter .9s ease}
+/* entrances: things fly in, tilted in 3D and blurred, then snap into place with a bounce.
+   JS gives grid items a side (rv-left / rv-right / rv-zoom) and adds .done once they have landed */
+body{overflow-x:clip}
+.reveal{opacity:0;transform:perspective(1000px) translateY(100px) rotateX(18deg) scale(.9);transform-origin:50% 0;filter:blur(10px)}
+.reveal.rv-left{transform:perspective(1000px) translateX(-150px) rotateY(16deg) rotate(-4deg) scale(.9)}
+.reveal.rv-right{transform:perspective(1000px) translateX(150px) rotateY(-16deg) rotate(4deg) scale(.9)}
+.reveal.rv-zoom{transform:scale(.62) rotate(-3deg)}
+.reveal:not(.done){transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform 1.2s cubic-bezier(.16,1.32,.3,1), filter 1s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
 /* CV button: always moving so it is easy to spot */
 .btn-cv{position:relative;overflow:hidden;isolation:isolate;color:#fff;font-weight:700;
@@ -373,6 +379,20 @@ section.sel .frame-tag{color:var(--plum-2)}
 .step:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
 /* magnetic primary buttons */
 .btn-primary{will-change:transform}
+/* card covers open like a curtain, the picture settles from a zoom */
+.case.reveal .thumb{clip-path:inset(100% 0 0 0);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d,0ms) + 250ms)}
+.case.reveal.in .thumb{clip-path:inset(0 0 0 0)}
+.case.reveal:not(.done) .thumb img{transform:scale(1.4);transition:transform 1.9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0ms) + 250ms)}
+.case.reveal.in:not(.done) .thumb img{transform:none}
+/* section labels pop, headings rise word by word from behind a mask */
+.reveal:not(.done) .eyebrow{transition:transform .8s cubic-bezier(.3,1.8,.5,1), opacity .5s;transition-delay:calc(var(--d,0ms) + 120ms)}
+.reveal:not(.in) .eyebrow{opacity:0;transform:scale(.3) rotate(-14deg)}
+h2 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .16em;margin:-.12em -.05em -.16em}
+h2 .w2{display:inline-block;transform:translateY(120%) rotate(9deg);transform-origin:0 100%;
+  transition:transform 1.05s cubic-bezier(.16,1.25,.3,1);transition-delay:calc(var(--d,0ms) + var(--i) * 75ms + 180ms)}
+.reveal.in h2 .w2{transform:none}
+/* grids lean a little with the speed of the scroll */
+.work-grid,.cert-grid{transform:skewY(var(--skew,0deg))}
 
 /* ---------- Figma-style cursor ---------- */
 html.fig-cursor, html.fig-cursor *{cursor:none!important}
@@ -674,7 +694,8 @@ html[dir=rtl] #guide{direction:ltr} html[dir=rtl] #guide .g-bubble{direction:rtl
 }
 @media (max-width:900px){ html[dir=rtl] .about-card .peek{right:-10px} }
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}
+  .reveal .thumb{clip-path:none!important}.reveal .eyebrow,h2 .w2{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -1396,6 +1417,7 @@ function applyLang(next, user) {
   if (!user) return;
   // live switch: refresh the pieces that were built from the text
   if (typeof splitHero === 'function') splitHero();
+  if (typeof splitHeads === 'function') splitHeads();
   if (typeof refreshFrameTags === 'function') refreshFrameTags();
   if (!intro.classList.contains('gone')) { stopVoice(); type($('#introText'), T[lang].welcome, 18); }
   else if (current && !muted) { gBubble.classList.remove('hide'); type(gText, current.dataset.say); voiceSay(current.dataset.say, current.id); }
@@ -1646,6 +1668,65 @@ document.querySelectorAll('.reveal').forEach(el => {
     if (e.target === el && el.classList.contains('in')) { el.style.removeProperty('--d'); el.removeEventListener('transitionend', done); }
   });
 });
+
+// section headings → masked words (re-run after a language switch)
+function splitHeads() {
+  if (calm) return;
+  document.querySelectorAll('.reveal h2').forEach(h => {
+    if (h.querySelector('.wm')) return;   // already split (its text was not swapped by the language switch)
+    let i = 0;
+    [...h.childNodes].forEach(node => {
+      const wrap = inner => { const m = document.createElement('span'), w = document.createElement('span');
+        m.className = 'wm'; w.className = 'w2'; w.style.setProperty('--i', i++); w.append(inner); m.append(w); return m; };
+      if (node.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(p => { if (p) frag.append(/^\s+$/.test(p) ? p : wrap(p)); });
+        node.replaceWith(frag);
+      } else if (node.nodeType === 1 && node.tagName !== 'BR') { const m = wrap(node.cloneNode(true)); node.replaceWith(m); }
+    });
+  });
+}
+splitHeads();
+
+// grid items fly in from their own side: left column from the left, right column from the right
+document.querySelectorAll('.reveal').forEach(el => {
+  const p = el.parentElement, cs = getComputedStyle(p);
+  // grids on hidden sub-pages report display:none, so those are known by name
+  const known = p.classList.contains('work-grid') ? 2 : p.classList.contains('cert-grid') ? 3 : 0;
+  if (!known && !/grid/.test(cs.display)) return;
+  const sibs = [...p.children].filter(c => c.classList.contains('reveal')); if (sibs.length < 2) return;
+  if (el.classList.contains('featured')) { el.classList.add('rv-zoom'); return; }
+  let k = 0; for (const s of sibs) { if (s === el) break; if (!s.classList.contains('featured')) k++; }
+  let cols = known || cs.gridTemplateColumns.split(' ').length;
+  if (innerWidth < 700) cols = 2;   // one column on phones: alternate sides
+  const col = k % cols;
+  el.classList.add(col === 0 ? 'rv-left' : col === cols - 1 ? 'rv-right' : 'rv-zoom');
+});
+
+// .done = landed: hover effects get their own quick timing back
+document.querySelectorAll('.reveal').forEach(el => {
+  let t;
+  const land = () => { if (el.classList.contains('in')) el.classList.add('done'); };
+  el.addEventListener('transitionend', e => { if (e.target === el && e.propertyName === 'opacity') land(); });
+  new MutationObserver(() => {
+    if (!el.classList.contains('in')) { el.classList.remove('done'); clearTimeout(t); }
+    else if (!el.classList.contains('done')) { clearTimeout(t); t = setTimeout(land, 2800); }
+  }).observe(el, { attributes: true, attributeFilter: ['class'] });
+});
+
+// hero picture drifts slower than the page; grids lean with scroll speed
+if (!calm) {
+  const art = $('.hero-art'); let last = scrollY, skew = 0, running = false;
+  const step = () => {
+    const v = scrollY - last; last = scrollY;
+    skew += (Math.max(-3.5, Math.min(3.5, v * .12)) - skew) * .14;
+    document.documentElement.style.setProperty('--skew', skew.toFixed(2) + 'deg');
+    if (art && scrollY < innerHeight * 1.2) art.style.translate = `0 ${(scrollY * .22).toFixed(1)}px`;
+    if (Math.abs(skew) > .02 || Math.abs(v) > 0) requestAnimationFrame(step);
+    else { running = false; document.documentElement.style.setProperty('--skew', '0deg'); }
+  };
+  addEventListener('scroll', () => { if (!running) { running = true; requestAnimationFrame(step); } }, { passive: true });
+}
 
 // numbers count up when the stats come into view
 const statIO = new IntersectionObserver(es => es.forEach(e => {
